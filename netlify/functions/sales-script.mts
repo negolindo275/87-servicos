@@ -11,11 +11,16 @@ import {
   loadAgentSettings,
   resolveModel,
 } from "../../lib/agent.js";
+import { exigirAcesso } from "../../lib/auth.js";
 
 /* Criador de scripts do CRM: escreve a mensagem de abordagem pronta para o
-   WhatsApp, seguindo o mesmo playbook comercial do agente do site. */
+   WhatsApp, seguindo o mesmo playbook comercial do agente do site. Gasta modelo
+   de IA e mostra dados de leads, então é só para quem tem acesso interno. */
 export default async (req: Request) => {
   try {
+    const bloqueio = await exigirAcesso();
+    if (bloqueio) return bloqueio;
+
     if (req.method === "GET") {
       const scripts = await db
         .select()

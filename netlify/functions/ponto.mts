@@ -2,14 +2,20 @@ import type { Config } from "@netlify/functions";
 import { and, eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { employees, timeClockEntries } from "../../db/schema.js";
+import { exigirAcesso } from "../../lib/auth.js";
 
 const TYPES = ["entrada", "saida"];
 
-/* Registro de ponto: o PIN do funcionário autentica a batida. */
+/* Registro de ponto: duas camadas. O dispositivo precisa da sessão de acesso
+   interno (a mesma que abre a página /ponto), e o PIN do funcionário identifica
+   e autentica quem está batendo. Assim ninguém registra ponto de fora. */
 export default async (req: Request) => {
   if (req.method !== "POST") {
     return Response.json({ error: "Método não permitido" }, { status: 405 });
   }
+
+  const bloqueio = await exigirAcesso();
+  if (bloqueio) return bloqueio;
 
   try {
     const body = await req.json().catch(() => ({}));

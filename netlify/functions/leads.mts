@@ -2,12 +2,17 @@ import type { Config } from "@netlify/functions";
 import { desc, eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { leads } from "../../db/schema.js";
+import { exigirAcesso } from "../../lib/auth.js";
 
 const STATUSES = ["novo", "contatado", "fechado"];
 
-/* Lista e atualiza leads para o CRM e para a página /admin. */
+/* Lista e atualiza leads para o CRM e para a página /admin.
+   Dados de clientes: só responde a quem tem sessão com acesso interno. */
 export default async (req: Request) => {
   try {
+    const bloqueio = await exigirAcesso();
+    if (bloqueio) return bloqueio;
+
     if (req.method === "GET") {
       const rows = await db.select().from(leads).orderBy(desc(leads.createdAt)).limit(500);
       return Response.json(rows, { headers: { "Cache-Control": "no-store" } });

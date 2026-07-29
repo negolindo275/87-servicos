@@ -123,6 +123,7 @@
                 <span class="pill" id="agent-pill"><span class="dot"></span><span id="agent-pill-text">carregando</span></span>
                 <a class='head-link' href='/'>Site</a>
                 <a class='head-link' href='/ponto'>Ponto</a>
+                <a class='head-link' href='/acesso'>Acesso</a>
             </div>
         </div>
     </header>
@@ -302,6 +303,7 @@
         </section>
     </main>
 
+    <script src="/assets/sessao.js"></script>
     <script>
         const $ = (id) => document.getElementById(id);
         const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

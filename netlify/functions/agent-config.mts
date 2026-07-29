@@ -3,13 +3,24 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { agentSettings } from "../../db/schema.js";
 import { loadAgentSettings, resolveModel, toAdminShape, toPublicShape } from "../../lib/agent.js";
+import { exigirAcesso } from "../../lib/auth.js";
 
 /* Controle remoto do agente: o site lê a forma pública em cada visita e o CRM
-   lê/grava a configuração completa. Salvar aqui vale na hora, sem republicar. */
+   lê/grava a configuração completa. Salvar aqui vale na hora, sem republicar.
+
+   A forma pública (?scope=public) fica aberta porque é o que a página inicial
+   precisa para saudar o visitante; a configuração completa e qualquer gravação
+   só respondem a quem tem acesso interno. */
 export default async (req: Request) => {
   try {
     if (req.method === "GET") {
       const scope = new URL(req.url).searchParams.get("scope");
+
+      if (scope !== "public") {
+        const bloqueio = await exigirAcesso();
+        if (bloqueio) return bloqueio;
+      }
+
       const settings = await loadAgentSettings();
       return Response.json(scope === "public" ? toPublicShape(settings) : toAdminShape(settings), {
         headers: { "Cache-Control": "no-store" },
@@ -17,6 +28,9 @@ export default async (req: Request) => {
     }
 
     if (req.method === "PUT" || req.method === "POST") {
+      const bloqueio = await exigirAcesso();
+      if (bloqueio) return bloqueio;
+
       const body = await req.json().catch(() => ({}));
       const patch: Partial<typeof agentSettings.$inferInsert> = { updatedAt: new Date() };
 

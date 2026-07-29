@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Acesso interno - 87 Serviços e Soluções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#0A0A0B;
+            --card:#141416;
+            --card-2:#0B0C0C;
+            --line:#26262A;
+            --text:#F4EFE4;
+            --muted:#A4A0A5;
+            --gold:#D3A024;
+            --gold-bright:#F3BA01;
+            --green:#3FB27F;
+            --red:#E4695E;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem;}
+        h1,h2{font-family:'Fraunces',serif;font-weight:600;}
+        a{color:var(--gold-bright);text-decoration:none;}
+        a:hover{text-decoration:underline;}
+
+        .wrap{width:100%;max-width:430px;}
+        .wrap.wide{max-width:640px;}
+        .brand{display:flex;align-items:center;gap:0.8rem;justify-content:center;margin-bottom:1.5rem;}
+        .brand img{height:44px;}
+        .brand span{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);}
+
+        .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.75rem;}
+        .panel h1{font-size:1.25rem;}
+        .panel h2{font-size:0.98rem;}
+        .panel .hint{color:var(--muted);font-size:0.85rem;margin-top:0.4rem;}
+
+        label{display:block;font-size:0.74rem;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin:1.15rem 0 0.35rem;}
+        input{width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:0.7rem 0.75rem;color:var(--text);font-family:inherit;font-size:0.92rem;}
+        input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(211,160,36,0.15);}
+
+        button.btn{background:var(--gold);color:#0A0A0B;border:none;border-radius:8px;padding:0.75rem 1.1rem;font:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;transition:background .2s;}
+        button.btn:hover{background:var(--gold-bright);}
+        button.btn:disabled{opacity:0.55;cursor:default;}
+        button.btn.full{width:100%;margin-top:1.5rem;}
+        button.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600;}
+        button.btn.ghost:hover{border-color:var(--gold);background:rgba(211,160,36,0.08);}
+        button.btn.small{padding:0.45rem 0.7rem;font-size:0.78rem;}
+        button.link{background:none;border:none;color:var(--muted);font:inherit;font-size:0.82rem;cursor:pointer;text-decoration:underline;padding:0;}
+        button.link:hover{color:var(--gold-bright);}
+
+        .aviso{border-radius:8px;padding:0.75rem 0.9rem;font-size:0.86rem;margin-top:1.25rem;display:none;}
+        .aviso.erro{display:block;background:rgba(228,105,94,0.12);border:1px solid rgba(228,105,94,0.4);color:#F3B9B3;}
+        .aviso.ok{display:block;background:rgba(63,178,127,0.12);border:1px solid rgba(63,178,127,0.4);color:#A9E0C6;}
+
+        .areas{display:grid;gap:0.7rem;margin-top:1.4rem;}
+        .area{display:flex;align-items:center;gap:0.9rem;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:0.9rem 1rem;color:var(--text);}
+        .area:hover{border-color:var(--gold);text-decoration:none;}
+        .area .nome{font-weight:600;font-size:0.93rem;}
+        .area .desc{color:var(--muted);font-size:0.8rem;}
+        .area .seta{margin-left:auto;color:var(--gold);}
+
+        .bloco{border-top:1px solid var(--line);margin-top:1.75rem;padding-top:1.5rem;}
+        .linha{display:flex;align-items:center;gap:0.75rem;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:0.7rem 0.9rem;margin-top:0.6rem;flex-wrap:wrap;}
+        .linha .email{font-size:0.88rem;font-weight:500;word-break:break-all;}
+        .linha .meta{color:var(--muted);font-size:0.76rem;}
+        .linha .dir{margin-left:auto;display:flex;align-items:center;gap:0.6rem;}
+        .tag{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;padding:0.2rem 0.5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+        .tag.on{color:var(--green);border-color:rgba(63,178,127,0.45);}
+        .par{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+        @media(max-width:560px){.par{grid-template-columns:1fr;}}
+
+        .rodape{text-align:center;margin-top:1.4rem;font-size:0.8rem;color:var(--muted);}
+        .carregando{text-align:center;color:var(--muted);font-size:0.9rem;padding:1.5rem 0;}
+        [hidden]{display:none !important;}
+    </style>
+</head>
+<body>
+    <div class="wrap" id="wrap">
+        <div class="brand">
+            <img src="/assets/logo.png" alt="87 Serviços e Soluções">
+            <span>Acesso interno</span>
+        </div>
+
+        <div class="panel">
+            <div id="carregando" class="carregando">Verificando o seu acesso...</div>
+
+            <!-- Entrar -->
+            <form id="formEntrar" hidden>
+                <h1>Entrar</h1>
+                <p class="hint">As áreas internas do site são só para a equipe. Use o e-mail e a senha da sua conta.</p>
+                <label for="emailEntrar">E-mail</label>
+                <input id="emailEntrar" type="email" autocomplete="username" required>
+                <label for="senhaEntrar">Senha</label>
+                <input id="senhaEntrar" type="password" autocomplete="current-password" required>
+                <button class="btn full" type="submit">Entrar</button>
+                <div class="aviso" id="avisoEntrar"></div>
+                <p class="hint" style="margin-top:1.25rem">Esqueceu a senha? Peça a quem administra o site para cadastrar uma nova para você.</p>
+            </form>
+
+            <!-- Primeiro acesso -->
+            <form id="formPrimeiro" hidden>
+                <h1>Primeiro acesso</h1>
+                <p class="hint">Este site ainda não tem nenhuma conta. Crie agora a conta de quem vai administrar — depois desta, o cadastro fecha e novas contas só saem de dentro do painel.</p>
+                <label for="emailPrimeiro">Seu e-mail</label>
+                <input id="emailPrimeiro" type="email" autocomplete="username" required>
+                <label for="senhaPrimeiro">Crie uma senha</label>
+                <input id="senhaPrimeiro" type="password" autocomplete="new-password" minlength="8" required>
+                <p class="hint">Pelo menos 8 caracteres.</p>
+                <button class="btn full" type="submit">Criar conta e entrar</button>
+                <div class="aviso" id="avisoPrimeiro"></div>
+            </form>
+
+            <!-- Painel de quem entrou -->
+            <div id="painel" hidden>
+                <h1>Áreas internas</h1>
+                <p class="hint">Você entrou como <strong id="meuEmail"></strong>.</p>
+
+                <div class="areas">
+                    <a class="area" href="/crm">
+                        <span>
+                            <span class="nome">Centro de Comando</span><br>
+                            <span class="desc">Agente de IA, scripts, leads e conversas</span>
+                        </span>
+                        <span class="seta">→</span>
+                    </a>
+                    <a class="area" href="/admin">
+                        <span>
+                            <span class="nome">Leads</span><br>
+                            <span class="desc">Lista de contatos recebidos pelo site</span>
+                        </span>
+                        <span class="seta">→</span>
+                    </a>
+                    <a class="area" href="/ponto">
+                        <span>
+                            <span class="nome">Ponto eletrônico</span><br>
+                            <span class="desc">Registro de entrada e saída da equipe</span>
+                        </span>
+                        <span class="seta">→</span>
+                    </a>
+                </div>
+
+                <div class="bloco">
+                    <h2>Contas com acesso</h2>
+                    <p class="hint">Quem está nesta lista entra nas três áreas. Remova a conta de quem sair da equipe.</p>
+                    <div id="listaEquipe"></div>
+                    <form id="formConta">
+                        <div class="par">
+                            <div>
+                                <label for="emailConta">E-mail da nova conta</label>
+                                <input id="emailConta" type="email" autocomplete="off" required>
+                            </div>
+                            <div>
+                                <label for="senhaConta">Senha inicial</label>
+                                <input id="senhaConta" type="password" autocomplete="new-password" minlength="8" required>
+                            </div>
+                        </div>
+                        <button class="btn ghost small" type="submit" style="margin-top:1rem">Criar conta</button>
+                        <div class="aviso" id="avisoConta"></div>
+                    </form>
+                </div>
+
+                <div class="bloco">
+                    <h2>Trocar a minha senha</h2>
+                    <form id="formSenha">
+                        <label for="senhaNova">Nova senha</label>
+                        <input id="senhaNova" type="password" autocomplete="new-password" minlength="8" required>
+                        <button class="btn ghost small" type="submit" style="margin-top:1rem">Salvar nova senha</button>
+                        <div class="aviso" id="avisoSenha"></div>
+                    </form>
+                </div>
+
+                <div class="bloco" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
+                    <button class="btn ghost small" id="btnSair" type="button">Sair desta conta</button>
+                    <a href="/" style="font-size:0.82rem;color:var(--muted)">Voltar ao site</a>
+                </div>
+            </div>
+
+            <!-- Conta sem permissão -->
+            <div id="semAcesso" hidden>
+                <h1>Sem permissão</h1>
+                <p class="hint">Você entrou como <strong id="emailSemAcesso"></strong>, mas esta conta não tem acesso às áreas internas. Peça a quem administra o site para liberar.</p>
+                <button class="btn full" id="btnSairSemAcesso" type="button">Sair desta conta</button>
+            </div>
+
+            <!-- Identity ainda não ativo -->
+            <div id="semIdentity" hidden>
+                <h1>Acesso ainda não ativado</h1>
+                <p class="hint">O controle de acesso do site não está disponível neste ambiente. Publique o site para ativá-lo e tente de novo.</p>
+            </div>
+        </div>
+
+        <p class="rodape">87 Serviços e Soluções</p>
+    </div>
+
+<script>
+(function () {
+    'use strict';
+
+    var AREAS = ['/crm', '/admin', '/ponto'];
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* O destino vem da portaria como parâmetro. Só endereços internos conhecidos
+       são aceitos, para o link de acesso nunca virar um desvio para fora. */
+    function destino() {
+        var pedido = new URLSearchParams(location.search).get('destino') || '';
+        return AREAS.indexOf(pedido) !== -1 ? pedido : '';
+    }
+
+    function mostrar(qual) {
+        ['carregando', 'formEntrar', 'formPrimeiro', 'painel', 'semAcesso', 'semIdentity'].forEach(function (id) {
+            $(id).hidden = id !== qual;
+        });
+        $('wrap').className = qual === 'painel' ? 'wrap wide' : 'wrap';
+    }
+
+    function aviso(id, texto, tipo) {
+        var el = $(id);
+        el.textContent = texto || '';
+        el.className = texto ? 'aviso ' + tipo : 'aviso';
+    }
+
+    function pedir(dados) {
+        return fetch('/api/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dados)
+        }).then(function (resposta) {
+            return resposta.json().catch(function () { return {}; }).then(function (corpo) {
+                if (!resposta.ok) throw new Error(corpo.error || 'Não foi possível concluir agora.');
+                return corpo;
+            });
+        });
+    }
+
+    function carregar() {
+        fetch('/api/auth', { headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (estado) {
+                if (!estado.identidadeAtiva && !estado.usuario) return mostrar('semIdentity');
+                if (estado.usuario && estado.usuario.acesso) return abrirPainel(estado);
+                if (estado.usuario) {
+                    $('emailSemAcesso').textContent = estado.usuario.email || '';
+                    return mostrar('semAcesso');
+                }
+                mostrar(estado.precisaPrimeiroAcesso ? 'formPrimeiro' : 'formEntrar');
+            })
+            .catch(function () { mostrar('formEntrar'); });
+    }
+
+    function abrirPainel(estado) {
+        var ida = destino();
+        if (ida) { location.replace(ida); return; }
+        $('meuEmail').textContent = (estado.usuario && estado.usuario.email) || '';
+        desenharEquipe(estado.equipe);
+        mostrar('painel');
+    }
+
+    function desenharEquipe(equipe) {
+        var lista = $('listaEquipe');
+        lista.textContent = '';
+
+        if (!equipe || !equipe.length) {
+            var vazio = document.createElement('p');
+            vazio.className = 'hint';
+            vazio.textContent = 'Nenhuma outra conta cadastrada.';
+            lista.appendChild(vazio);
+            return;
+        }
+
+        equipe.forEach(function (conta) {
+            var linha = document.createElement('div');
+            linha.className = 'linha';
+
+            var info = document.createElement('div');
+            var email = document.createElement('div');
+            email.className = 'email';
+            email.textContent = conta.email || '(sem e-mail)';
+            info.appendChild(email);
+
+            if (conta.ultimoAcesso) {
+                var meta = document.createElement('div');
+                meta.className = 'meta';
+                meta.textContent = 'Último acesso: ' + new Date(conta.ultimoAcesso).toLocaleString('pt-BR');
+                info.appendChild(meta);
+            }
+            linha.appendChild(info);
+
+            var dir = document.createElement('div');
+            dir.className = 'dir';
+
+            var tag = document.createElement('span');
+            tag.className = conta.acesso ? 'tag on' : 'tag';
+            tag.textContent = conta.acesso ? 'Com acesso' : 'Sem acesso';
+            dir.appendChild(tag);
+
+            var remover = document.createElement('button');
+            remover.type = 'button';
+            remover.className = 'link';
+            remover.textContent = 'Remover';
+            remover.addEventListener('click', function () {
+                if (!confirm('Remover o acesso de ' + (conta.email || 'esta conta') + '?')) return;
+                remover.disabled = true;
+                pedir({ acao: 'equipe-remover', id: conta.id })
+                    .then(function (corpo) { desenharEquipe(corpo.equipe); })
+                    .catch(function (erro) { remover.disabled = false; alert(erro.message); });
+            });
+            dir.appendChild(remover);
+
+            linha.appendChild(dir);
+            lista.appendChild(linha);
+        });
+    }
+
+    function enviar(form, botaoTexto, dados, avisoId, aoConcluir) {
+        var botao = form.querySelector('button[type="submit"]');
+        botao.disabled = true;
+        botao.textContent = 'Aguarde...';
+        aviso(avisoId, '', 'erro');
+
+        pedir(dados)
+            .then(function (corpo) {
+                botao.disabled = false;
+                botao.textContent = botaoTexto;
+                aoConcluir(corpo);
+            })
+            .catch(function (erro) {
+                botao.disabled = false;
+                botao.textContent = botaoTexto;
+                aviso(avisoId, erro.message, 'erro');
+            });
+    }
+
+    $('formEntrar').addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        enviar(this, 'Entrar', {
+            acao: 'entrar',
+            email: $('emailEntrar').value,
+            senha: $('senhaEntrar').value
+        }, 'avisoEntrar', function () {
+            var ida = destino();
+            location.replace(ida || '/acesso');
+        });
+    });
+
+    $('formPrimeiro').addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        enviar(this, 'Criar conta e entrar', {
+            acao: 'primeiro-acesso',
+            email: $('emailPrimeiro').value,
+            senha: $('senhaPrimeiro').value
+        }, 'avisoPrimeiro', function () {
+            location.replace(destino() || '/acesso');
+        });
+    });
+
+    $('formConta').addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        var form = this;
+        enviar(form, 'Criar conta', {
+            acao: 'equipe-criar',
+            email: $('emailConta').value,
+            senha: $('senhaConta').value
+        }, 'avisoConta', function (corpo) {
+            form.reset();
+            desenharEquipe(corpo.equipe);
+            aviso('avisoConta', 'Conta criada. Passe a senha inicial para a pessoa trocar depois.', 'ok');
+        });
+    });
+
+    $('formSenha').addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        var form = this;
+        enviar(form, 'Salvar nova senha', {
+            acao: 'minha-senha',
+            senha: $('senhaNova').value
+        }, 'avisoSenha', function () {
+            form.reset();
+            aviso('avisoSenha', 'Senha trocada.', 'ok');
+        });
+    });
+
+    function sair(botao) {
+        botao.disabled = true;
+        pedir({ acao: 'sair' })
+            .then(function () { location.replace('/acesso'); })
+            .catch(function () { location.replace('/acesso'); });
+    }
+
+    $('btnSair').addEventListener('click', function () { sair(this); });
+    $('btnSairSemAcesso').addEventListener('click', function () { sair(this); });
+
+    carregar();
+})();
+</script>
+</body>
+</html>

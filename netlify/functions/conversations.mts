@@ -2,12 +2,17 @@ import type { Config } from "@netlify/functions";
 import { desc } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { chatMessages } from "../../db/schema.js";
+import { exigirAcesso } from "../../lib/auth.js";
 
-/* Conversas do site agrupadas por sessão, para a aba "Conversas do site" do CRM. */
+/* Conversas do site agrupadas por sessão, para a aba "Conversas do site" do CRM.
+   É o histórico do que os visitantes escreveram: exige sessão com acesso interno. */
 export default async (req: Request) => {
   if (req.method !== "GET") {
     return Response.json({ error: "Método não permitido" }, { status: 405 });
   }
+
+  const bloqueio = await exigirAcesso();
+  if (bloqueio) return bloqueio;
 
   try {
     const rows = await db

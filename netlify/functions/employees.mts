@@ -2,12 +2,18 @@ import type { Config } from "@netlify/functions";
 import { asc, eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { employees } from "../../db/schema.js";
+import { exigirAcesso } from "../../lib/auth.js";
 
-/* Lista de funcionários do seletor do ponto eletrônico. O PIN nunca sai daqui. */
+/* Lista de funcionários do seletor do ponto eletrônico. O PIN nunca sai daqui,
+   e a lista só é entregue ao dispositivo que tem sessão de acesso interno — o
+   mesmo que abre a página /ponto. */
 export default async (req: Request) => {
   if (req.method !== "GET") {
     return Response.json({ error: "Método não permitido" }, { status: 405 });
   }
+
+  const bloqueio = await exigirAcesso();
+  if (bloqueio) return bloqueio;
 
   try {
     const rows = await db
