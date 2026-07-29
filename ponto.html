@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto Eletrônico - 87 Serviços e Soluções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --ink:#0A0A0B;
+            --ink-2:#0B0C0C;
+            --gold:#D3A024;
+            --gold-bright:#F3BA01;
+            --cream:#F4EFE4;
+            --gray:#5F5F5A;
+            --panel:#FFFFFF;
+            --hair:#E5E4E0;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:linear-gradient(160deg,var(--ink) 0%,#141416 100%);color:var(--cream);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;}
+        h1,h2{font-family:'Fraunces',serif;}
+        .card{background:var(--panel);color:#17171A;border-radius:14px;padding:2.5rem;max-width:420px;width:100%;box-shadow:0 26px 60px rgba(0,0,0,0.5);border-top:3px solid var(--gold);}
+        .card img{height:56px;display:block;margin:0 auto 1rem;}
+        h1{text-align:center;font-size:1.5rem;margin-bottom:0.25rem;}
+        .subtitle{text-align:center;color:var(--gray);margin-bottom:1.5rem;font-size:0.9rem;}
+        label{display:block;font-weight:600;margin-bottom:0.4rem;font-size:0.9rem;}
+        select,input{width:100%;padding:0.75rem;border:1px solid var(--hair);border-radius:8px;font-size:1rem;margin-bottom:1.25rem;background:#FAFAF8;font-family:inherit;color:#17171A;}
+        select:focus,input:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(211,160,36,0.14);}
+        .clock{text-align:center;font-size:2rem;font-weight:700;margin-bottom:1.5rem;font-family:'Fraunces',serif;}
+        .buttons{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+        button{border:none;border-radius:8px;padding:0.9rem;font-weight:700;cursor:pointer;font-size:0.95rem;text-transform:uppercase;letter-spacing:0.5px;transition:transform .2s,background .2s;font-family:inherit;}
+        button:hover{transform:translateY(-2px);}
+        .btn-in{background:var(--gold);color:#0A0A0B;}
+        .btn-in:hover{background:var(--gold-bright);}
+        .btn-out{background:var(--ink);color:var(--cream);}
+        .btn-out:hover{background:var(--ink-2);}
+        #status{margin-top:1.25rem;text-align:center;font-weight:600;min-height:1.5rem;font-size:0.9rem;}
+        .back{display:block;text-align:center;margin-top:1.5rem;color:var(--gray);font-size:0.85rem;text-decoration:none;}
+        .back:hover{color:#17171A;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="/assets/logo.png" alt="87 Serviços e Soluções">
+        <h1>Ponto Eletrônico</h1>
+        <p class="subtitle">Registre sua entrada e saída</p>
+        <div class="clock" id="clock">--:--:--</div>
+
+        <label for="employee">Funcionário</label>
+        <select id="employee"></select>
+
+        <label for="pin">PIN</label>
+        <input type="password" id="pin" inputmode="numeric" placeholder="Digite seu PIN">
+
+        <div class="buttons">
+            <button class="btn-in" id="clock-in">Entrada</button>
+            <button class="btn-out" id="clock-out">Saída</button>
+        </div>
+        <div id="status"></div>
+        <a class='back' href='/'>← Voltar ao site</a>
+    </div>
+
+    <script>
+        const clockEl = document.getElementById('clock');
+        setInterval(() => {
+            clockEl.textContent = new Date().toLocaleTimeString('pt-BR');
+        }, 1000);
+
+        const employeeSelect = document.getElementById('employee');
+        const statusEl = document.getElementById('status');
+
+        async function loadEmployees() {
+            try {
+                const res = await fetch('/api/employees');
+                const list = await res.json();
+                employeeSelect.innerHTML = list
+                    .map((e) => `<option value="${e.id}">${e.name} — ${e.role}</option>`)
+                    .join('');
+            } catch (err) {
+                statusEl.textContent = 'Erro ao carregar funcionários.';
+                statusEl.style.color = '#c0392b';
+            }
+        }
+        loadEmployees();
+
+        async function registerPunch(type) {
+            const employeeId = employeeSelect.value;
+            const pin = document.getElementById('pin').value;
+            if (!employeeId || !pin) {
+                statusEl.textContent = 'Selecione o funcionário e informe o PIN.';
+                statusEl.style.color = '#c0392b';
+                return;
+            }
+            try {
+                const res = await fetch('/api/ponto', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ employeeId: Number(employeeId), pin, type }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Erro ao registrar ponto');
+                statusEl.textContent = `✅ ${type === 'entrada' ? 'Entrada' : 'Saída'} registrada para ${data.employee}!`;
+                statusEl.style.color = '#1a7a3c';
+                document.getElementById('pin').value = '';
+            } catch (err) {
+                statusEl.textContent = `❌ ${err.message}`;
+                statusEl.style.color = '#c0392b';
+            }
+        }
+
+        document.getElementById('clock-in').addEventListener('click', () => registerPunch('entrada'));
+        document.getElementById('clock-out').addEventListener('click', () => registerPunch('saida'));
+    </script>
+</body>
+</html>

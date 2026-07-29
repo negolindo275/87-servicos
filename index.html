@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>87 Serviços e Soluções - Soluções Integradas de Facilities</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            /* Rampa de elevação amostrada das telas de referência:
+               base quase preta, cartão, e topo para cabeçalhos de painel. */
+            --ink:#0A0A0B;
+            --ink-2:#0B0C0C;
+            --panel:#141416;
+            --panel-2:#1C1C1F;
+            --hair:#26262A;
+            /* Borda de campos de formulário: mais clara que os divisores, para
+               o contorno do controle ser identificável sobre o fundo escuro. */
+            --field-hair:#3F3F46;
+            /* Âmbar da marca: tom das telas de referência, com o âmbar
+               do logo (#F3BA01) reservado para hover e ênfase. */
+            --gold:#D3A024;
+            --gold-bright:#F3BA01;
+            --gold-deep:#BE9831;
+            /* Texto sobre os fundos escuros */
+            --cream:#F4EFE4;
+            --on-dark:#DDD9D0;
+            --on-dark-dim:#A4A0A5;
+            --gray:#A4A0A5;
+            --gray-dim:#8B878C;
+            /* Superfícies de conteúdo: cartões, formulários e painéis */
+            --surface-bg:#0A0A0B;
+            --surface-panel:#141416;
+            --surface-hair:#26262A;
+            --surface-ink:#F4EFE4;
+            --online:#00E188;
+            --success:#3FD98A;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--surface-bg);color:var(--surface-ink);line-height:1.6;}
+        h1,h2,h3,h4{font-family:'Fraunces',serif;}
+        ::selection{background:var(--gold);color:#0A0A0B;}
+        a{color:inherit;text-decoration:none;}
+        a:hover{color:var(--gold-bright);}
+
+        /* ---------- LAYOUT ---------- */
+        .app{display:grid;min-height:100vh;grid-template-rows:auto 1fr auto;}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px;width:100%;}
+
+        /* ---------- HEADER ---------- */
+        header{
+            background:var(--ink);
+            color:var(--cream);
+            padding:1rem 0;
+            position:sticky;
+            top:0;
+            z-index:1000;
+            border-bottom:1px solid var(--hair);
+        }
+        .header-content{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:1rem;
+        }
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:0.5rem;
+            font-weight:700;
+            font-size:1.5rem;
+        }
+        .logo img{height:40px;}
+        .nav{
+            display:flex;
+            gap:1.5rem;
+            flex-wrap:wrap;
+        }
+        .nav a{
+            color:var(--on-dark-dim);
+            font-weight:600;
+            font-size:0.9rem;
+            text-transform:uppercase;
+            letter-spacing:0.5px;
+            padding:0.5rem 0;
+            border-bottom:2px solid transparent;
+            transition:border-color 0.3s;
+        }
+        .nav a:hover,.nav a.active{
+            color:var(--gold-bright);
+            border-bottom-color:var(--gold-bright);
+        }
+        .cta-btn{
+            background:var(--gold);
+            color:#0A0A0B;
+            padding:0.75rem 1.5rem;
+            border-radius:30px;
+            font-weight:700;
+            font-size:0.9rem;
+            text-transform:uppercase;
+            letter-spacing:0.5px;
+            border:none;
+            cursor:pointer;
+            transition:all 0.3s;
+        }
+        .cta-btn:hover{
+            background:var(--gold-bright);
+            transform:translateY(-2px);
+            box-shadow:0 6px 18px rgba(243,186,1,0.28);
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero{
+            min-height:80vh;
+            display:flex;
+            align-items:center;
+            background:linear-gradient(135deg, rgba(10,10,11,0.94) 0%, rgba(20,20,22,0.82) 100%);
+            color:var(--cream);
+            text-align:center;
+            padding:4rem 0;
+            position:relative;
+            overflow:hidden;
+        }
+        .hero::before{
+            content:'';
+            position:absolute;
+            top:0;left:0;right:0;bottom:0;
+            background:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80');
+            opacity:0.18;
+            background-size:cover;
+            background-position:center;
+            filter:brightness(0.8) saturate(0.6);
+        }
+        .hero-content{
+            position:relative;
+            z-index:2;
+            max-width:800px;
+        }
+        .hero h1{
+            font-size:2.5rem;
+            margin-bottom:1.5rem;
+            line-height:1.2;
+        }
+        .hero h1 em{
+            font-style:italic;
+            color:var(--gold-bright);
+        }
+        .hero p{
+            font-size:1.25rem;
+            margin-bottom:2rem;
+            opacity:0.9;
+            max-width:600px;
+            margin-left:auto;
+            margin-right:auto;
+        }
+        .hero-buttons{
+            display:flex;
+            gap:1.5rem;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        .section{
+            padding:6rem 0;
+        }
+        /* Todas as seções ficam na base escura; o relevo vem dos cartões
+           elevados (--panel), como nas telas de referência. */
+        #depoimentos{background:var(--ink);}
+        #depoimentos .section-title h2{color:var(--cream);}
+        #depoimentos .section-title h2::after{background:var(--gold);}
+        #depoimentos .section-title p{color:var(--on-dark-dim);}
+        #depoimentos .testimonial{background:var(--panel);border-color:var(--hair);box-shadow:none;}
+        #depoimentos .testimonial-text{color:var(--on-dark);}
+        #depoimentos .testimonial-author h4{color:var(--cream);}
+        #depoimentos .testimonial-author p{color:var(--on-dark-dim);}
+        .section-title{
+            text-align:center;
+            margin-bottom:3rem;
+        }
+        .section-title h2{
+            font-size:2rem;
+            margin-bottom:1rem;
+            color:var(--cream);
+            position:relative;
+            display:inline-block;
+        }
+        .section-title h2::after{
+            content:'';
+            position:absolute;
+            bottom:-10px;
+            left:50%;
+            transform:translateX(-50%);
+            width:60px;
+            height:4px;
+            background:var(--gold);
+            border-radius:2px;
+        }
+        .section-title p{
+            max-width:600px;
+            margin:0 auto;
+            color:var(--gray);
+            font-size:1.1rem;
+        }
+
+        /* ---------- SERVICES SECTION ---------- */
+        .services-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:2rem;
+        }
+        .service-card{
+            background:var(--surface-panel);
+            border-radius:10px;
+            padding:2rem;
+            text-align:center;
+            transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+            border:1px solid var(--surface-hair);
+        }
+        .service-card:hover{
+            transform:translateY(-5px);
+            border-color:var(--gold);
+            box-shadow:0 12px 28px rgba(13,13,14,0.10);
+        }
+        .service-icon{
+            width:60px;
+            height:60px;
+            background:var(--gold);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0 auto 1.5rem;
+            font-size:1.5rem;
+            color:#0A0A0B;
+        }
+        .service-card h3{
+            margin-bottom:1rem;
+            color:var(--cream);
+        }
+        .service-card p{
+            color:var(--gray);
+            line-height:1.7;
+        }
+
+        /* ---------- ABOUT SECTION ---------- */
+        .about-content{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:3rem;
+            align-items:center;
+        }
+        .about-image{
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 14px 34px rgba(13,13,14,0.14);
+            aspect-ratio:16/9;
+            background:var(--surface-panel);
+        }
+        .about-image img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+        }
+        .about-text h2{
+            margin-bottom:1.5rem;
+            color:var(--cream);
+        }
+        .about-text p{
+            margin-bottom:1.5rem;
+            color:var(--gray);
+            line-height:1.8;
+        }
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+            gap:1.5rem;
+            margin-top:2rem;
+        }
+        .stat{
+            text-align:center;
+            padding:1.5rem;
+            background:var(--surface-panel);
+            border-radius:10px;
+            border:1px solid var(--surface-hair);
+            border-top:3px solid var(--gold);
+        }
+        .stat-number{
+            font-size:2.5rem;
+            font-weight:700;
+            color:var(--surface-ink);
+            display:block;
+            line-height:1;
+        }
+        .stat-label{
+            font-size:0.9rem;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            color:var(--gray);
+            font-weight:600;
+        }
+
+        /* ---------- TESTIMONIALS SECTION ---------- */
+        .testimonials-slider{
+            max-width:800px;
+            margin:0 auto;
+        }
+        .testimonial{
+            background:var(--surface-panel);
+            border-radius:10px;
+            padding:2.5rem;
+            text-align:center;
+            border:1px solid var(--surface-hair);
+            margin:1rem 0;
+        }
+        .testimonial-text{
+            font-style:italic;
+            color:var(--gray);
+            line-height:1.8;
+            margin-bottom:1.5rem;
+        }
+        .testimonial-author{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:0.5rem;
+        }
+        .testimonial-author img{
+            width:60px;
+            height:60px;
+            border-radius:50%;
+            object-fit:cover;
+            border:3px solid var(--gold);
+        }
+        .testimonial-author h4{
+            margin:0;
+            color:var(--cream);
+        }
+        .testimonial-author p{
+            font-size:0.9rem;
+            color:var(--gray);
+            margin:0;
+        }
+
+        /* ---------- SEÇÃO CONSULTOR (agente de IA na página) ----------
+           Layout das telas de referência: coluna de apresentação da agente à
+           esquerda e o painel de conversa à direita, na própria página. */
+        /* Como na tela de referência, a faixa do consultor é a superfície
+           elevada e o painel de conversa fica embutido, mais escuro. */
+        #consultor{background:var(--panel);}
+        .consultor-head{
+            max-width:720px;
+            margin-bottom:3rem;
+        }
+        .eyebrow{
+            display:block;
+            font-family:'Inter',sans-serif;
+            font-size:0.78rem;
+            font-weight:700;
+            letter-spacing:2.4px;
+            text-transform:uppercase;
+            color:var(--gold);
+            margin-bottom:1rem;
+        }
+        .consultor-head h2{
+            font-size:2.25rem;
+            line-height:1.2;
+            color:var(--cream);
+            margin-bottom:1rem;
+        }
+        .consultor-head p{
+            color:var(--on-dark-dim);
+            font-size:1.05rem;
+            max-width:620px;
+        }
+        .consultor-grid{
+            display:grid;
+            grid-template-columns:minmax(260px,1fr) minmax(320px,1.35fr);
+            gap:3rem;
+            align-items:start;
+        }
+        .consultor-avatar{
+            width:64px;
+            height:64px;
+            border-radius:50%;
+            background:var(--gold-deep);
+            color:#0A0A0B;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-family:'Fraunces',serif;
+            font-size:1.6rem;
+            font-weight:700;
+            margin-bottom:1.75rem;
+        }
+        .consultor-profile h3{
+            font-size:1.6rem;
+            color:var(--cream);
+            margin-bottom:0.5rem;
+        }
+        .consultor-role{
+            display:block;
+            font-size:0.78rem;
+            font-weight:700;
+            letter-spacing:1.6px;
+            text-transform:uppercase;
+            color:var(--gold);
+            margin-bottom:1.5rem;
+        }
+        .consultor-profile p{
+            color:var(--on-dark-dim);
+            margin-bottom:1rem;
+            font-size:0.98rem;
+        }
+        .consultor-note{
+            border-left:2px solid var(--gold);
+            padding-left:1rem;
+            font-size:0.9rem;
+        }
+
+        /* Painel de conversa */
+        .consultor-panel{
+            background:var(--ink);
+            border:1px solid var(--hair);
+            border-radius:12px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            min-height:480px;
+        }
+        .consultor-panel-head{
+            background:var(--panel-2);
+            border-bottom:1px solid var(--hair);
+            padding:0.9rem 1.25rem;
+            display:flex;
+            align-items:center;
+            gap:0.6rem;
+            font-size:0.9rem;
+            color:var(--on-dark-dim);
+        }
+        .status-dot{
+            width:9px;
+            height:9px;
+            border-radius:50%;
+            background:var(--online);
+            flex-shrink:0;
+        }
+        .consultor-panel-head.offline .status-dot{background:var(--gold);}
+        .consultor-log{
+            flex:1;
+            overflow-y:auto;
+            max-height:420px;
+            padding:1.25rem;
+            display:flex;
+            flex-direction:column;
+            gap:0.85rem;
+        }
+        .consultor-log .message{
+            max-width:82%;
+            padding:0.85rem 1rem;
+            border-radius:10px;
+            font-size:0.95rem;
+            line-height:1.55;
+            white-space:pre-wrap;
+        }
+        .consultor-log .message.bot{
+            background:var(--panel);
+            border:1px solid var(--field-hair);
+            color:var(--on-dark);
+            align-self:flex-start;
+        }
+        .consultor-log .message.user{
+            background:var(--gold);
+            color:#0A0A0B;
+            font-weight:500;
+            align-self:flex-end;
+        }
+        .consultor-log .typing{display:flex;gap:4px;align-items:center;}
+        .consultor-log .typing i{
+            width:6px;height:6px;border-radius:50%;
+            background:var(--on-dark-dim);
+            animation:blink 1.2s infinite;
+        }
+        .consultor-log .typing i:nth-child(2){animation-delay:0.2s;}
+        .consultor-log .typing i:nth-child(3){animation-delay:0.4s;}
+        .consultor-quick{
+            display:flex;
+            gap:0.5rem;
+            flex-wrap:wrap;
+            padding:0 1.25rem 1rem;
+        }
+        .consultor-quick button{
+            background:var(--panel);
+            border:1px solid var(--hair);
+            color:var(--on-dark-dim);
+            border-radius:999px;
+            padding:0.45rem 0.9rem;
+            font-family:inherit;
+            font-size:0.82rem;
+            cursor:pointer;
+            transition:border-color 0.2s,color 0.2s;
+        }
+        .consultor-quick button:hover{
+            border-color:var(--gold);
+            color:var(--gold-bright);
+        }
+        .consultor-compose{
+            display:flex;
+            gap:0.6rem;
+            padding:1rem 1.25rem;
+            border-top:1px solid var(--hair);
+            background:var(--panel-2);
+        }
+        .consultor-compose input{
+            flex:1;
+            background:var(--ink);
+            border:1px solid var(--field-hair);
+            border-radius:8px;
+            padding:0.75rem 0.9rem;
+            color:var(--cream);
+            font-family:inherit;
+            font-size:0.95rem;
+        }
+        .consultor-compose input:focus{
+            outline:none;
+            border-color:var(--gold);
+            box-shadow:0 0 0 3px rgba(211,160,36,0.16);
+        }
+        .consultor-compose input:disabled{opacity:0.5;cursor:not-allowed;}
+        .consultor-compose button{
+            background:var(--gold);
+            color:#0A0A0B;
+            border:none;
+            border-radius:8px;
+            padding:0 1.4rem;
+            font-family:inherit;
+            font-weight:700;
+            font-size:0.9rem;
+            cursor:pointer;
+            transition:background 0.2s;
+        }
+        .consultor-compose button:hover:not(:disabled){background:var(--gold-bright);}
+        .consultor-compose button:disabled{opacity:0.5;cursor:not-allowed;}
+        .consultor-foot{
+            padding:0 1.25rem 1.1rem;
+            font-size:0.82rem;
+            color:var(--gray-dim);
+        }
+        .consultor-foot a{color:var(--gold);font-weight:600;}
+        @media (max-width:860px){
+            .consultor-grid{grid-template-columns:1fr;gap:2rem;}
+            .consultor-head h2{font-size:1.75rem;}
+        }
+
+        /* ---------- CONTACT SECTION ---------- */
+        .contact-container{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:3rem;
+            align-items:start;
+        }
+        .contact-info{
+            display:flex;
+            flex-direction:column;
+            gap:1.5rem;
+        }
+        .info-item{
+            display:flex;
+            align-items:flex-start;
+            gap:1rem;
+        }
+        .info-icon{
+            width:40px;
+            height:40px;
+            background:var(--gold);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#0A0A0B;
+            flex-shrink:0;
+        }
+        .info-details h3{
+            margin-bottom:0.5rem;
+            color:var(--cream);
+        }
+        .info-details p{
+            margin:0;
+            color:var(--gray);
+            line-height:1.6;
+        }
+        .contact-form{
+            background:var(--surface-panel);
+            border-radius:10px;
+            padding:2.5rem;
+            border:1px solid var(--surface-hair);
+            box-shadow:0 10px 30px rgba(13,13,14,0.06);
+        }
+        .form-group{
+            margin-bottom:1.5rem;
+        }
+        .form-group label{
+            display:block;
+            margin-bottom:0.5rem;
+            font-weight:600;
+            color:var(--surface-ink);
+            font-size:0.95rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select{
+            width:100%;
+            padding:0.75rem;
+            border:1px solid var(--field-hair);
+            border-radius:6px;
+            background:var(--ink);
+            font-family:'Inter',sans-serif;
+            font-size:0.95rem;
+            color:var(--surface-ink);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus{
+            outline:none;
+            border-color:var(--gold);
+            background:#101012;
+            box-shadow:0 0 0 3px rgba(211,160,36,0.16);
+        }
+        .form-group textarea{
+            min-height:120px;
+            resize:vertical;
+        }
+        .submit-btn{
+            width:100%;
+            padding:1rem;
+            background:var(--gold);
+            color:#0A0A0B;
+            border:none;
+            border-radius:5px;
+            font-weight:700;
+            font-size:1rem;
+            text-transform:uppercase;
+            letter-spacing:0.5px;
+            cursor:pointer;
+            transition:all 0.3s;
+        }
+        .submit-btn:hover{
+            background:var(--gold-bright);
+            transform:translateY(-2px);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer{
+            background:var(--ink);
+            color:var(--cream);
+            padding:3rem 0 1.5rem;
+            border-top:1px solid var(--hair);
+        }
+        .footer-content{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:2.5rem;
+        }
+        .footer-column h3{
+            margin-bottom:1.5rem;
+            color:var(--gold-bright);
+            font-size:1.2rem;
+        }
+        .footer-column p,.footer-column ul{
+            color:var(--on-dark-dim);
+            line-height:1.7;
+        }
+        .footer-column ul{
+            list-style:none;
+            padding:0;
+        }
+        .footer-column li{
+            margin-bottom:0.75rem;
+        }
+        .footer-column a{
+            color:var(--on-dark-dim);
+            transition:color 0.2s;
+        }
+        .footer-column a:hover{
+            color:var(--gold-bright);
+        }
+        .social-links{
+            display:flex;
+            gap:1rem;
+            margin-top:1rem;
+        }
+        .social-links a{
+            width:40px;
+            height:40px;
+            background:var(--panel);
+            border:1px solid var(--hair);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:var(--on-dark-dim);
+            transition:all 0.3s;
+        }
+        .social-links a:hover{
+            background:var(--gold);
+            color:#0A0A0B;
+            border-color:var(--gold);
+            transform:translateY(-3px);
+        }
+        .footer-bottom{
+            text-align:center;
+            margin-top:2.5rem;
+            padding-top:1.5rem;
+            border-top:1px solid var(--hair);
+            font-size:0.9rem;
+            color:var(--on-dark-dim);
+        }
+
+        /* ---------- AGENTE DE VENDAS (WIDGET) ---------- */
+        .chatbot-container{
+            position:fixed;
+            bottom:2rem;
+            right:2rem;
+            width:370px;
+            max-height:calc(100vh - 4rem);
+            height:520px;
+            background:var(--surface-panel);
+            border-radius:14px;
+            box-shadow:0 24px 60px rgba(13,13,14,0.28);
+            display:flex;
+            flex-direction:column;
+            z-index:1000;
+            border:1px solid var(--surface-hair);
+            overflow:hidden;
+            transform:scale(0);
+            transform-origin:bottom right;
+            transition:transform 0.25s ease;
+        }
+        .chatbot-container.active{
+            transform:scale(1);
+        }
+        .chatbot-header{
+            background:var(--ink);
+            color:var(--cream);
+            padding:0.9rem 1rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:0.75rem;
+            border-bottom:1px solid var(--hair);
+        }
+        .chatbot-header .who{
+            display:flex;
+            align-items:center;
+            gap:0.65rem;
+            min-width:0;
+        }
+        .chatbot-avatar{
+            width:36px;
+            height:36px;
+            border-radius:50%;
+            background:var(--gold);
+            color:#0A0A0B;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+            font-size:0.95rem;
+            flex-shrink:0;
+        }
+        .chatbot-header h3{
+            margin:0;
+            font-size:1rem;
+            line-height:1.2;
+        }
+        .chatbot-status{
+            font-size:0.74rem;
+            color:var(--on-dark-dim);
+            display:flex;
+            align-items:center;
+            gap:0.35rem;
+            font-family:'Inter',sans-serif;
+        }
+        .chatbot-status::before{
+            content:'';
+            width:7px;
+            height:7px;
+            border-radius:50%;
+            background:#3FB27F;
+        }
+        .chatbot-status.offline::before{background:var(--gold);}
+        .chatbot-close{
+            background:none;
+            border:none;
+            color:var(--cream);
+            font-size:1.5rem;
+            cursor:pointer;
+            width:30px;
+            height:30px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-radius:50%;
+            flex-shrink:0;
+        }
+        .chatbot-close:hover{
+            background:rgba(255,255,255,0.12);
+        }
+        .chatbot-messages{
+            flex:1;
+            padding:1rem;
+            overflow-y:auto;
+            display:flex;
+            flex-direction:column;
+            gap:0.6rem;
+            background:var(--surface-bg);
+        }
+        .message{
+            max-width:85%;
+            padding:0.7rem 0.9rem;
+            border-radius:14px;
+            font-size:0.92rem;
+            line-height:1.5;
+            white-space:pre-wrap;
+            word-wrap:break-word;
+        }
+        .message.user{
+            background:var(--ink);
+            color:var(--cream);
+            margin-left:auto;
+            border-bottom-right-radius:4px;
+        }
+        .message.bot{
+            background:var(--surface-panel);
+            color:var(--surface-ink);
+            border:1px solid var(--surface-hair);
+            margin-right:auto;
+            border-bottom-left-radius:4px;
+        }
+        .message.typing{
+            display:flex;
+            gap:4px;
+            align-items:center;
+            padding:0.85rem 0.9rem;
+        }
+        .message.typing i{
+            width:6px;
+            height:6px;
+            border-radius:50%;
+            background:var(--gray-dim);
+            animation:blink 1.2s infinite;
+        }
+        .message.typing i:nth-child(2){animation-delay:0.2s;}
+        .message.typing i:nth-child(3){animation-delay:0.4s;}
+        @keyframes blink{0%,80%,100%{opacity:0.25;}40%{opacity:1;}}
+        .chat-quick{
+            display:flex;
+            flex-wrap:wrap;
+            gap:0.4rem;
+            padding:0 1rem 0.75rem;
+            background:var(--surface-bg);
+        }
+        .chat-quick button{
+            background:var(--surface-panel);
+            border:1px solid var(--surface-hair);
+            color:var(--gray);
+            border-radius:999px;
+            padding:0.35rem 0.7rem;
+            font-family:'Inter',sans-serif;
+            font-size:0.78rem;
+            cursor:pointer;
+            transition:all 0.2s;
+        }
+        .chat-quick button:hover{
+            border-color:var(--gold);
+            color:var(--surface-ink);
+        }
+        .chatbot-input{
+            display:flex;
+            padding:0.75rem;
+            border-top:1px solid var(--surface-hair);
+            background:var(--surface-panel);
+        }
+        .chatbot-input input{
+            flex:1;
+            padding:0.7rem;
+            border:1px solid var(--surface-hair);
+            border-radius:6px;
+            background:var(--ink);
+            font-family:'Inter',sans-serif;
+            font-size:0.92rem;
+            color:var(--surface-ink);
+        }
+        .chatbot-input input:focus{
+            outline:none;
+            border-color:var(--gold);
+            background:#101012;
+        }
+        .chatbot-input button{
+            margin-left:0.5rem;
+            background:var(--gold);
+            color:#0A0A0B;
+            border:none;
+            border-radius:6px;
+            padding:0 1rem;
+            cursor:pointer;
+            font-weight:700;
+            font-size:0.88rem;
+        }
+        .chatbot-input button:hover{
+            background:var(--gold-bright);
+        }
+        .chatbot-foot{
+            padding:0.55rem 1rem 0.8rem;
+            background:var(--surface-panel);
+            border-top:1px solid var(--surface-hair);
+            font-size:0.76rem;
+            color:var(--gray-dim);
+            text-align:center;
+        }
+        .chatbot-foot a{color:var(--gold);font-weight:600;}
+        .chatbot-toggle{
+            position:fixed;
+            bottom:2rem;
+            right:2rem;
+            width:60px;
+            height:60px;
+            background:var(--gold);
+            color:#0A0A0B;
+            border:none;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1.5rem;
+            cursor:pointer;
+            box-shadow:0 10px 24px rgba(13,13,14,0.25);
+            z-index:1000;
+            transition:all 0.3s;
+        }
+        .chatbot-toggle:hover{
+            background:var(--gold-bright);
+            transform:scale(1.08);
+        }
+
+        /* ---------- ADMIN PANEL INDICATOR ---------- */
+        .admin-badge{
+            position:fixed;
+            top:1rem;
+            right:1rem;
+            background:var(--gold);
+            color:#0A0A0B;
+            padding:0.25rem 0.75rem;
+            border-radius:12px;
+            font-size:0.85rem;
+            font-weight:600;
+            z-index:1000;
+            display:none;
+        }
+        .admin-badge.show{
+            display:block;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media(max-width:768px){
+            .header-content{
+                flex-direction:column;
+                text-align:center;
+            }
+            .nav{
+                justify-content:center;
+            }
+            .about-content{
+                grid-template-columns:1fr;
+            }
+            .contact-container{
+                grid-template-columns:1fr;
+            }
+            .hero{
+                min-height:60vh;
+            }
+            .hero h1{
+                font-size:2rem;
+            }
+            .chatbot-container{
+                width:90%;
+                height:70vh;
+                bottom:1rem;
+                right:1rem;
+            }
+            .chatbot-toggle{
+                bottom:1rem;
+                right:1rem;
+                width:50px;
+                height:50px;
+                font-size:1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="/assets/logo.png" alt="87 Serviços e Soluções">
+                <div>
+                    <div>87 Serviços e Soluções</div>
+                    <div class="topbar-sub">Soluções Integradas de Facilities</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Início</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#servicos" class="nav-link">Serviços</a>
+                <a href="#depoimentos" class="nav-link">Depoimentos</a>
+                <a href="#consultor" class="nav-link">Consultor</a>
+                <a href="#contato" class="nav-link">Contato</a>
+                <a class='nav-link' href='/ponto'>Ponto Eletrônico</a>
+            </nav>
+            <!-- Admin badge will be shown via JS -->
+            <div id="admin-badge" class="admin-badge">ADMIN</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <h1>Soluções <em>Inteligentes</em> para Seu Negócio</h1>
+                <p>Especialistas em facilities, segurança, limpeza e paisagismo com tecnologia de ponta para garantir excelência em cada serviço.</p>
+                <div class="hero-buttons">
+                    <a href="#servicos" class="cta-btn">Nossos Serviços</a>
+                    <a href="#contato" class="cta-btn">Fale Conosco</a>
+                    <button class="chatbot-toggle" id="chat-toggle">💬</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="sobre">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Sobre Nós</h2>
+                    <p>Soluções completas em facilities management, com foco em qualidade, segurança e sustentabilidade.</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Excelência em Serviços Integrados</h2>
+                        <p>Na 87 Serviços e Soluções, acreditamos que cada detalhe faz a diferença. Nossa equipe altamente treinada combina expertise técnica com atendimento personalizado para entregar soluções que superam expectativas.</p>
+                        <p>Utilizamos as melhores práticas do mercado, equipamentos de última geração e protocolos rigorosos de qualidade para garantir ambientes seguros, limpos e bem conservados para nossos clientes.</p>
+                        <div class="stats">
+                            <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Clientes Satisfeitos</span></div>
+                            <div class="stat"><span class="stat-number">1000+</span><span class="stat-label">Projetos Concluídos</span></div>
+                            <div class="stat"><span class="stat-number">24/7</span><span class="stat-label">Suporte Contínuo</span></div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="/assets/equipe-87.png" alt="Equipe 87 Serviços e Soluções em ação">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="servicos">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Nossos Serviços</h2>
+                    <p>Soluções completas para manter seu negócio funcionando com excelência</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🛡️</div>
+                        <h3>Segurança Patrimonial</h3>
+                        <p>Vigilância 24h, controle de acesso, rondas preventivas e sistemas de monitoramento avançado para proteção total do seu patrimônio.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🧹</div>
+                        <h3>Limpeza e Conservação</h3>
+                        <p>Limpeza especializada para escritórios, condomínios, indústrias e espaços comerciais com produtos ecológicos e equipe treinada.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🌱</div>
+                        <h3>Paisagismo e Jardinagem</h3>
+                        <p>Projetos paisagísticos, manutenção de áreas verdes, irrigação e arborização urbana para ambientes mais agradáveis e sustentáveis.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">⚡</div>
+                        <h3>Facilities Management</h3>
+                        <p>Gestão integrada de prédios, manutenção predial, controle de pragas e serviços de apoio para operações suaves e eficientes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section" id="depoimentos">
+            <div class="container">
+                <div class="section-title">
+                    <h2>O Que Nossos Clientes Dizem</h2>
+                    <p>Histórias de sucesso de quem já confia em nossos serviços</p>
+                </div>
+                <div class="testimonials-slider">
+                    <div class="testimonial">
+                        <p class="testimonial-text">"A 87 Serviços e Soluções transformou a gestão do nosso condomínio. Profissionalismo, pontualidade e resultados visíveis desde o primeiro mês."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Cliente satisfeito">
+                            <h4>João Silva</h4>
+                            <p>Síndico - Condomínio Jardim Primavera</p>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text">"Equipe extremamente capacitada e comprometida. Nossa fábrica nunca esteve tão limpa e organizada. Recomendo a todos que buscam qualidade."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&q=80" alt="Cliente satisfeito">
+                            <h4>Maria Oliveira</h4>
+                            <p>Gerente de Fábrica - Indústria Teknosul</p>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text">"O serviço de paisagismo foi além das expectativas. Nosso parque industrial agora tem áreas verdes que valorizam o ambiente e melhoram o bem-estar dos funcionários."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1518806118471-f28b20a1d77d?w=80&q=80" alt="Cliente satisfeito">
+                            <h4>Carlos Mendes</h4>
+                            <p>Diretor de Operations - TechCorp Ltda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultor Section — o agente de IA responde aqui, na própria página -->
+        <section class="section" id="consultor">
+            <div class="container">
+                <div class="consultor-head">
+                    <span class="eyebrow">Fale com a 87</span>
+                    <h2>Um consultor, disponível agora</h2>
+                    <p>Tire dúvidas sobre escopo, funcionamento do contrato único e próximos passos — sem compromisso.</p>
+                </div>
+                <div class="consultor-grid">
+                    <div class="consultor-profile">
+                        <div class="consultor-avatar" id="consultor-avatar">A</div>
+                        <h3 id="consultor-name">Ana</h3>
+                        <span class="consultor-role" id="consultor-role">Assistente virtual de vendas · 87</span>
+                        <p>Apresento nossas soluções de segurança, facilities, limpeza e paisagismo, e ajudo a entender qual escopo faz sentido para o seu empreendimento.</p>
+                        <p>Converse agora e receba uma orientação inicial. Se preferir, encaminho você a um consultor pelo WhatsApp.</p>
+                        <p class="consultor-note">Valores e prazos dependem de avaliação técnica no local — quem informa é sempre um consultor.</p>
+                    </div>
+                    <div class="consultor-panel">
+                        <div class="consultor-panel-head" id="consultor-status-bar">
+                            <span class="status-dot"></span>
+                            <span id="consultor-status">Online agora</span>
+                        </div>
+                        <div class="consultor-log" id="consultor-log"></div>
+                        <div class="consultor-quick" id="consultor-quick">
+                            <button type="button">Quais serviços vocês fazem?</button>
+                            <button type="button">Como funciona o contrato único?</button>
+                            <button type="button">Atende condomínio?</button>
+                            <button type="button">Quero falar com um consultor</button>
+                        </div>
+                        <div class="consultor-compose">
+                            <input type="text" id="consultor-input" placeholder="Escreva sua dúvida..." autocomplete="off">
+                            <button type="button" id="consultor-send">Enviar</button>
+                        </div>
+                        <p class="consultor-foot">Prefere WhatsApp? <a href="https://wa.me/5541999818412" target="_blank" rel="noopener">(41) 99981-8412</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contato">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Fale Conosco</h2>
+                    <p>Estamos prontos para atender suas necessidades com soluções personalizadas</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-details">
+                                <h3>WhatsApp</h3>
+                                <p>(41) 99981-8412<br>(41) 99981-9750</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-details">
+                                <h3>Horário de Atendimento</h3>
+                                <p>Segunda a Sexta: 7h às 19h<br>Sábados: 8h às 12h</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-details">
+                                <h3>Área de Atendimento</h3>
+                                <p>Curitiba e Região Metropolitana<br>Atendimento no local, sob agendamento</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Envie uma Mensagem</h3>
+                        <p>Preencha o formulário abaixo e nossa equipe entrará em contato em até 24 horas pelo telefone informado.</p>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Nome Completo *</label>
+                                <input type="text" id="name" name="name" required placeholder="Digite seu nome completo">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefone *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="(41) 99999-9999">
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Empresa</label>
+                                <input type="text" id="company" name="company" placeholder="Nome da sua empresa">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Serviço de Interesse</label>
+                                <select id="service" name="service">
+                                    <option value="">Selecione um serviço</option>
+                                    <option value="seguranca">Segurança Patrimonial</option>
+                                    <option value="limpeza">Limpeza e Conservação</option>
+                                    <option value="paisagismo">Paisagismo e Jardinagem</option>
+                                    <option value="facilities">Facilities Management</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Mensagem *</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Descreva sua necessidade ou solicite um orçamento"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                        </form>
+                        <div id="formStatus" class="form-status" style="margin-top:1rem;min-height:2rem;"></div>
+                        <div class="contact-options">
+                            <h3>Ou fale conosco diretamente:</h3>
+                            <div class="contact-btns">
+                                <a href="https://wa.me/5541999818412" class="cta-btn" target="_blank">
+                                    <span>💬</span> WhatsApp (41) 99981-8412
+                                </a>
+                                <a href="https://wa.me/5541999819750" class="cta-btn" target="_blank">
+                                    <span>💬</span> WhatsApp (41) 99981-9750
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>87 Serviços e Soluções</h3>
+                <p>Especialistas em soluções integradas de facilities com foco em qualidade, segurança e sustentabilidade.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href='/ponto'>Ponto Eletrônico</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Serviços</h3>
+                <ul>
+                    <li><a href="#">Segurança Patrimonial</a></li>
+                    <li><a href="#">Limpeza e Conservação</a></li>
+                    <li><a href="#">Paisagismo e Jardinagem</a></li>
+                    <li><a href="#">Facilities Management</a></li>
+                    <li><a href="#">Limpeza Pós-Obra</a></li>
+                    <li><a href="#">Controle de Pragas</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <p><strong>WhatsApp:</strong> (41) 99981-8412</p>
+                <p><strong>WhatsApp:</strong> (41) 99981-9750</p>
+                <p><strong>Atendimento:</strong> Curitiba e Região Metropolitana</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 87 Serviços e Soluções. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Agente de vendas de IA — configurado remotamente pelo CRM -->
+    <div class="chatbot-container" id="chatbot" aria-live="polite">
+        <div class="chatbot-header">
+            <div class="who">
+                <div class="chatbot-avatar" id="chat-avatar">A</div>
+                <div>
+                    <h3 id="chat-agent-name">Assistente 87SS</h3>
+                    <span class="chatbot-status" id="chat-status">Online agora</span>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chat-close" aria-label="Fechar conversa">×</button>
+        </div>
+        <div class="chatbot-messages" id="chat-messages">
+            <!-- Mensagens entram aqui -->
+        </div>
+        <div class="chat-quick" id="chat-quick">
+            <button type="button">Portaria e segurança</button>
+            <button type="button">Limpeza e conservação</button>
+            <button type="button">Contrato integrado</button>
+            <button type="button">Quero uma avaliação</button>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="Digite sua mensagem..." autocomplete="off">
+            <button id="chat-send">Enviar</button>
+        </div>
+        <div class="chatbot-foot">
+            Prefere falar por WhatsApp? <a href="https://wa.me/5541999818412" target="_blank" rel="noopener">(41) 99981-8412</a>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatbot = document.getElementById('chatbot');
+        const chatClose = document.getElementById('chat-close');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatQuick = document.getElementById('chat-quick');
+        const adminBadge = document.getElementById('admin-badge');
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        // Check if admin mode is enabled via URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true';
+
+        // Show admin badge if in admin mode
+        if (isAdmin) {
+            adminBadge.classList.add('show');
+        }
+
+        /* ---------- AGENTE DE VENDAS ----------
+           Nome, saudação e disponibilidade vêm do CRM (/api/agent-config), então a
+           equipe comercial muda o atendimento remotamente, sem republicar o site. */
+        const SESSION_KEY = '87ss_chat_session';
+        let sessionId = localStorage.getItem(SESSION_KEY);
+        if (!sessionId) {
+            sessionId = 'site-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            localStorage.setItem(SESSION_KEY, sessionId);
+        }
+
+        let chatHistory = [];
+        let agentConfig = {
+            agentName: 'Assistente 87SS',
+            active: true,
+            greeting: 'Olá! Sou a consultora virtual da 87 Serviços e Soluções. Me conte o que você precisa.',
+            pausedMessage: 'Nosso atendimento automático está pausado. Fale com um consultor pelo WhatsApp (41) 99981-8412.',
+        };
+
+        /* O agente atende em duas superfícies — a seção "Consultor" da página e a
+           bolha flutuante. Ambas compartilham histórico e sessão, e cada mensagem
+           é espelhada nas duas, para o visitante encontrar a mesma conversa
+           independente de onde começou. */
+        const surfaces = [
+            {
+                log: chatMessages,
+                input: chatInput,
+                send: chatSend,
+                quick: chatQuick,
+            },
+            {
+                log: document.getElementById('consultor-log'),
+                input: document.getElementById('consultor-input'),
+                send: document.getElementById('consultor-send'),
+                quick: document.getElementById('consultor-quick'),
+            },
+        ].filter((surface) => surface.log && surface.input && surface.send);
+
+        function addMessage(content, type) {
+            surfaces.forEach((surface) => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                messageDiv.textContent = content;
+                surface.log.appendChild(messageDiv);
+                surface.log.scrollTop = surface.log.scrollHeight;
+            });
+        }
+
+        function addTyping() {
+            return surfaces.map((surface) => {
+                const typingEl = document.createElement('div');
+                typingEl.className = 'message bot typing';
+                typingEl.innerHTML = '<i></i><i></i><i></i>';
+                surface.log.appendChild(typingEl);
+                surface.log.scrollTop = surface.log.scrollHeight;
+                return typingEl;
+            });
+        }
+
+        function removeTyping(typingEls) {
+            typingEls.forEach((el) => el.parentNode && el.remove());
+        }
+
+        async function loadAgentConfig() {
+            try {
+                const res = await fetch('/api/agent-config?scope=public');
+                if (res.ok) {
+                    agentConfig = { ...agentConfig, ...(await res.json()) };
+                }
+            } catch (error) {
+                // Sem configuração disponível, o atendimento segue com os padrões.
+            }
+
+            const name = (agentConfig.agentName || 'Assistente 87SS').trim();
+            const initial = name.charAt(0).toUpperCase();
+            document.getElementById('chat-agent-name').textContent = name;
+            document.getElementById('chat-avatar').textContent = initial;
+
+            const statusEl = document.getElementById('chat-status');
+            statusEl.textContent = agentConfig.active ? 'Online agora' : 'Atendimento pelo WhatsApp';
+            statusEl.classList.toggle('offline', !agentConfig.active);
+
+            // Espelha nome, inicial e disponibilidade na seção da página.
+            const sectionName = document.getElementById('consultor-name');
+            const sectionAvatar = document.getElementById('consultor-avatar');
+            const sectionStatus = document.getElementById('consultor-status');
+            const sectionBar = document.getElementById('consultor-status-bar');
+            if (sectionName) sectionName.textContent = name;
+            if (sectionAvatar) sectionAvatar.textContent = initial;
+            if (sectionStatus) {
+                sectionStatus.textContent = agentConfig.active
+                    ? `${name} está online`
+                    : 'Atendimento agora pelo WhatsApp';
+            }
+            if (sectionBar) sectionBar.classList.toggle('offline', !agentConfig.active);
+
+            // Agente pausado no CRM: nenhuma superfície aceita mensagem.
+            surfaces.forEach((surface) => {
+                if (surface.quick) surface.quick.style.display = agentConfig.active ? 'flex' : 'none';
+                surface.input.disabled = !agentConfig.active;
+                surface.send.disabled = !agentConfig.active;
+            });
+
+            if (!surfaces.some((surface) => surface.log.children.length)) {
+                addMessage(agentConfig.active ? agentConfig.greeting : agentConfig.pausedMessage, 'bot');
+            }
+        }
+        loadAgentConfig();
+
+        // Chatbot functionality
+        chatToggle.addEventListener('click', () => {
+            chatbot.classList.add('active');
+            if (!chatInput.disabled) chatInput.focus();
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatbot.classList.remove('active');
+        });
+
+        // Send message on button click, Enter key or quick reply
+        const sendMessage = async (preset, origin) => {
+            const typed = origin ? origin.input.value : '';
+            const message = String(preset || typed).trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            surfaces.forEach((surface) => {
+                surface.input.value = '';
+                if (surface.quick) surface.quick.style.display = 'none';
+            });
+
+            const typingEls = addTyping();
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message, history: chatHistory, sessionId })
+                });
+
+                const data = await response.json();
+                removeTyping(typingEls);
+
+                if (data.response) {
+                    addMessage(data.response, 'bot');
+                    chatHistory.push({ role: 'user', content: message }, { role: 'assistant', content: data.response });
+                    chatHistory = chatHistory.slice(-10);
+                } else {
+                    addMessage('Não consegui responder agora. Fale com um consultor pelo WhatsApp (41) 99981-8412.', 'bot');
+                }
+            } catch (error) {
+                removeTyping(typingEls);
+                addMessage('Desculpe, não consegui conectar agora. Verifique sua conexão e tente novamente.', 'bot');
+            }
+        };
+
+        surfaces.forEach((surface) => {
+            surface.send.addEventListener('click', () => sendMessage(null, surface));
+            surface.input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage(null, surface);
+            });
+            if (surface.quick) {
+                surface.quick.addEventListener('click', (e) => {
+                    const button = e.target.closest('button');
+                    if (button) sendMessage(button.textContent, surface);
+                });
+            }
+        });
+
+        // Contact form submission
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+
+            // Show loading state
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>Enviando...</span>';
+            submitBtn.disabled = true;
+
+            try {
+                // Send to backend
+                const response = await fetch('/api/lead-capture', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Show success message
+                    formStatus.innerHTML = '<div class="success-message">✅ Mensagem enviada com sucesso! Entraremos em contato em breve.</div>';
+                    formStatus.style.color = 'var(--success)';
+                    contactForm.reset();
+                } else {
+                    throw new Error(result.error || 'Erro desconhecido');
+                }
+            } catch (error) {
+                // Show error message
+                formStatus.innerHTML = `<div class="error-message">❌ Erro ao enviar mensagem: ${error.message}</div>`;
+                formStatus.style.color = '#ff6b6b';
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const updateActiveLink = () => {
+            let scrollPosition = window.scrollY + 100; // Account for header height
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (
+                    scrollPosition >= sectionTop &&
+                    scrollPosition < sectionTop + sectionHeight
+                ) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        };
+
+        window.addEventListener('scroll', updateActiveLink);
+        window.addEventListener('load', updateActiveLink);
+    </script>
+</body>
+</html>
