@@ -1,12 +1,22 @@
 -- Migração de linha de base (baseline).
 --
 -- As duas migrações anteriores foram recuperadas do próprio banco e não trazem
--- snapshot.json, então o gerador de migrações do deploy não tinha estado anterior
--- para comparar e emitiu um "criar tudo" — que falhava porque as tabelas já
--- existem. Esta migração descreve o mesmo estado de forma idempotente: aplica-se
--- sem erro no banco que já tem as tabelas e cria o que faltar num banco novo.
--- O snapshot.json ao lado deste arquivo passa a ser a linha de base das próximas
--- migrações, que voltam a ser diferenças de verdade.
+-- snapshot.json, então o gerador de migrações não tinha estado anterior para
+-- comparar e emitiu um "criar tudo" — que quebrava o deploy com
+-- 'relation "agent_settings" already exists', porque as tabelas já existem no
+-- banco de produção e em toda ramificação de pré-visualização criada a partir
+-- dele. Esta migração descreve exatamente o mesmo estado, mas de forma
+-- idempotente: não faz nada num banco que já tem as tabelas e cria tudo num
+-- banco novo.
+--
+-- Só há CREATE TABLE IF NOT EXISTS e um INSERT com ON CONFLICT aqui: nada de
+-- blocos DO/EXCEPTION nem de aspas em dólar ($$), que dependem de como o
+-- executor de migrações separa os comandos do arquivo. Cada chave estrangeira
+-- é declarada dentro do CREATE TABLE, com o mesmo nome que já existe no banco,
+-- então ela nasce junto com a tabela nova e nunca é adicionada duas vezes.
+--
+-- O snapshot.json ao lado deste arquivo passa a ser a linha de base das
+-- próximas migrações, que voltam a ser diferenças de verdade.
 
 CREATE TABLE IF NOT EXISTS "agent_settings" (
 	"id" serial PRIMARY KEY,
@@ -61,26 +71,16 @@ CREATE TABLE IF NOT EXISTS "sales_scripts" (
 	"service_interest" text,
 	"notes" text,
 	"content" text NOT NULL,
-	"created_at" timestamp DEFAULT now()
+	"created_at" timestamp DEFAULT now(),
+	CONSTRAINT "sales_scripts_lead_id_leads_id_fkey" FOREIGN KEY ("lead_id") REFERENCES "leads"("id")
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "time_clock_entries" (
 	"id" serial PRIMARY KEY,
 	"employee_id" integer NOT NULL,
 	"type" text NOT NULL,
-	"timestamp" timestamp DEFAULT now()
+	"timestamp" timestamp DEFAULT now(),
+	CONSTRAINT "time_clock_entries_employee_id_employees_id_fkey" FOREIGN KEY ("employee_id") REFERENCES "employees"("id")
 );
 --> statement-breakpoint
-DO $$ BEGIN
-	ALTER TABLE "sales_scripts" ADD CONSTRAINT "sales_scripts_lead_id_leads_id_fkey" FOREIGN KEY ("lead_id") REFERENCES "leads"("id");
-EXCEPTION
-	WHEN duplicate_object THEN NULL;
-	WHEN duplicate_table THEN NULL;
-END $$;
---> statement-breakpoint
-DO $$ BEGIN
-	ALTER TABLE "time_clock_entries" ADD CONSTRAINT "time_clock_entries_employee_id_employees_id_fkey" FOREIGN KEY ("employee_id") REFERENCES "employees"("id");
-EXCEPTION
-	WHEN duplicate_object THEN NULL;
-	WHEN duplicate_table THEN NULL;
-END $$;
+INSERT INTO "agent_settings" ("id") VALUES (1) ON CONFLICT DO NOTHING;
