@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads - 87 Serviços e Soluções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--ink:#0A0A0B;--card:#141416;--line:#26262A;--gold:#D3A024;--gold-bright:#F3BA01;--text:#F4EFE4;--muted:#A4A0A5;--green:#3FB27F;--red:#E4695E;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--text);}
+        h1{font-family:'Fraunces',serif;font-weight:600;}
+        a{color:var(--gold-bright);text-decoration:none;}
+        header{background:#0B0C0C;border-bottom:1px solid var(--line);padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+        header img{height:36px;}
+        header .sub{font-size:0.8rem;color:var(--muted);}
+        header .links{margin-left:auto;display:flex;gap:1rem;font-size:0.82rem;}
+        main{padding:1.75rem 1.5rem 4rem;max-width:1160px;margin:0 auto;}
+        .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem;overflow-x:auto;}
+        table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+        th,td{padding:0.7rem 0.7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+        th{text-transform:uppercase;font-size:0.7rem;letter-spacing:0.7px;color:var(--muted);font-weight:600;}
+        td.msg{max-width:320px;color:var(--muted);}
+        select{background:#0B0C0C;border:1px solid var(--line);border-radius:6px;padding:0.4rem 0.5rem;color:var(--text);font-family:inherit;font-size:0.8rem;}
+        select.status-novo{border-color:var(--red);}
+        select.status-contatado{border-color:var(--gold);}
+        select.status-fechado{border-color:var(--green);}
+        .tag{display:inline-block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0.1rem 0.55rem;}
+        .empty{padding:2rem;text-align:center;color:var(--muted);font-size:0.88rem;}
+        .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:0.9rem 1.1rem;margin-bottom:1.25rem;font-size:0.86rem;color:var(--muted);}
+    </style>
+</head>
+<body>
+    <header>
+        <img src="/assets/logo.png" alt="87 Serviços e Soluções">
+        <div>
+            <h1 style="font-size:1.1rem;">Leads capturados</h1>
+            <p class="sub">Acompanhe e retorne contato com os clientes interessados</p>
+        </div>
+        <div class="links">
+            <a href='/crm'>Centro de comando</a>
+            <a href='/'>Site</a>
+            <a href='/acesso'>Acesso</a>
+        </div>
+    </header>
+    <main>
+        <div class="callout">
+            Para controlar o agente de vendas do site e gerar scripts de fechamento, use o
+            <a href='/crm'>Centro de Comando Comercial</a>.
+        </div>
+        <div class="panel">
+            <table id="leadsTable">
+                <thead>
+                    <tr><th>Data</th><th>Nome</th><th>Telefone</th><th>Empresa</th><th>Serviço</th><th>Mensagem</th><th>Origem</th><th>Status</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div id="empty" class="empty" style="display:none;">Nenhum lead capturado ainda.</div>
+        </div>
+    </main>
+
+    <script src="/assets/sessao.js"></script>
+    <script>
+        const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        async function loadLeads() {
+            const res = await fetch('/api/leads');
+            const leads = await res.json();
+            const tbody = document.querySelector('#leadsTable tbody');
+            if (!Array.isArray(leads) || !leads.length) {
+                document.getElementById('empty').style.display = 'block';
+                return;
+            }
+            tbody.innerHTML = leads.map((lead) => `
+                <tr>
+                    <td>${lead.createdAt ? new Date(lead.createdAt).toLocaleString('pt-BR') : '—'}</td>
+                    <td>${esc(lead.name)}</td>
+                    <td><a target="_blank" rel="noopener" href="https://wa.me/55${esc(String(lead.phone).replace(/\D/g,''))}">${esc(lead.phone)}</a></td>
+                    <td>${esc(lead.company || '—')}</td>
+                    <td>${esc(lead.service || '—')}</td>
+                    <td class="msg">${esc(String(lead.message).slice(0, 220))}${String(lead.message).length > 220 ? '…' : ''}</td>
+                    <td><span class="tag">${esc(lead.source)}</span></td>
+                    <td>
+                        <select data-id="${esc(lead.id)}" class="status-select status-${esc(lead.status)}">
+                            <option value="novo"${lead.status === 'novo' ? ' selected' : ''}>Novo</option>
+                            <option value="contatado"${lead.status === 'contatado' ? ' selected' : ''}>Contatado</option>
+                            <option value="fechado"${lead.status === 'fechado' ? ' selected' : ''}>Fechado</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.querySelectorAll('.status-select').forEach((sel) => {
+                sel.addEventListener('change', async () => {
+                    sel.className = 'status-select status-' + sel.value;
+                    await fetch('/api/leads', {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: Number(sel.dataset.id), status: sel.value }),
+                    });
+                });
+            });
+        }
+        loadLeads();
+    </script>
+</body>
+</html>

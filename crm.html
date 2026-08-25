@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM — Centro de Comando Comercial | 87 Serviços e Soluções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#0A0A0B;
+            --card:#141416;
+            --card-2:#0B0C0C;
+            --line:#26262A;
+            --text:#F4EFE4;
+            --muted:#A4A0A5;
+            --gold:#D3A024;
+            --gold-bright:#F3BA01;
+            --green:#3FB27F;
+            --red:#E4695E;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;}
+        h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;}
+        a{color:var(--gold-bright);text-decoration:none;}
+
+        header{background:var(--card-2);border-bottom:1px solid var(--line);padding:1rem 1.25rem;position:sticky;top:0;z-index:20;}
+        .head-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+        header img{height:38px;}
+        .head-title h1{font-size:1.05rem;letter-spacing:0.2px;}
+        .head-title p{font-size:0.78rem;color:var(--muted);}
+        .head-right{margin-left:auto;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;}
+        .pill{display:inline-flex;align-items:center;gap:0.45rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;padding:0.35rem 0.7rem;border-radius:999px;border:1px solid var(--line);background:var(--card);}
+        .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);}
+        .pill.on .dot{background:var(--green);box-shadow:0 0 0 3px rgba(63,178,127,0.18);}
+        .pill.off .dot{background:var(--red);box-shadow:0 0 0 3px rgba(228,105,94,0.18);}
+        .head-link{font-size:0.8rem;color:var(--muted);}
+        .head-link:hover{color:var(--gold-bright);}
+
+        .tabs{max-width:1160px;margin:1.5rem auto 0;padding:0 1.25rem;display:flex;gap:0.4rem;overflow-x:auto;}
+        .tab{background:transparent;border:1px solid transparent;border-radius:8px 8px 0 0;color:var(--muted);font:inherit;font-size:0.85rem;font-weight:600;padding:0.7rem 1.1rem;cursor:pointer;white-space:nowrap;}
+        .tab:hover{color:var(--text);}
+        .tab.active{color:var(--bg);background:var(--gold);}
+
+        main{max-width:1160px;margin:0 auto;padding:1.25rem 1.25rem 4rem;}
+        .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.5rem;}
+        .panel + .panel{margin-top:1.25rem;}
+        .panel h2{font-size:1rem;margin-bottom:0.35rem;}
+        .panel .hint{color:var(--muted);font-size:0.83rem;margin-bottom:1.25rem;}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start;}
+        .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+        @media(max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+        label{display:block;font-size:0.76rem;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin:1rem 0 0.35rem;}
+        .field:first-child label,label.first{margin-top:0;}
+        input,select,textarea{width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:0.65rem 0.75rem;color:var(--text);font-family:inherit;font-size:0.9rem;}
+        textarea{resize:vertical;min-height:76px;line-height:1.55;}
+        input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(211,160,36,0.15);}
+        option{background:#0B0C0C;}
+
+        button.btn{background:var(--gold);color:#0A0A0B;border:none;border-radius:8px;padding:0.7rem 1.1rem;font:inherit;font-size:0.87rem;font-weight:700;cursor:pointer;transition:background .2s,transform .2s;}
+        button.btn:hover{background:var(--gold-bright);}
+        button.btn:disabled{opacity:0.55;cursor:default;}
+        button.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600;}
+        button.btn.ghost:hover{border-color:var(--gold);background:rgba(211,160,36,0.08);}
+        .row-actions{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.25rem;}
+
+        .switch-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;}
+        .switch-row .title{font-weight:600;font-size:0.93rem;}
+        .switch-row .desc{color:var(--muted);font-size:0.8rem;}
+        .switch{position:relative;width:52px;height:28px;flex-shrink:0;}
+        .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2;}
+        .switch .track{position:absolute;inset:0;background:#26262A;border-radius:999px;transition:background .2s;}
+        .switch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8B878C;transition:transform .2s,background .2s;}
+        .switch input:checked ~ .track{background:rgba(63,178,127,0.35);}
+        .switch input:checked ~ .knob{transform:translateX(24px);background:var(--green);}
+
+        .check{display:flex;align-items:flex-start;gap:0.6rem;margin-top:1.1rem;}
+        .check input{width:auto;margin-top:0.2rem;}
+        .check span{font-size:0.85rem;color:var(--muted);}
+
+        .msg{font-size:0.83rem;margin-top:0.9rem;min-height:1.2rem;}
+        .msg.ok{color:var(--green);}
+        .msg.err{color:var(--red);}
+
+        .script-box{white-space:pre-wrap;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:1rem;font-size:0.9rem;min-height:170px;line-height:1.6;}
+        .empty{color:var(--muted);font-size:0.85rem;}
+
+        table{width:100%;border-collapse:collapse;font-size:0.85rem;}
+        th,td{text-align:left;padding:0.7rem 0.65rem;border-bottom:1px solid var(--line);vertical-align:top;}
+        th{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);font-weight:600;}
+        td.msg-cell{max-width:280px;color:var(--muted);}
+        .table-wrap{overflow-x:auto;}
+        select.status{padding:0.4rem 0.5rem;font-size:0.8rem;}
+        .status-novo{border-color:var(--red);} .status-contatado{border-color:var(--gold);} .status-fechado{border-color:var(--green);}
+        .tag{display:inline-block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0.1rem 0.55rem;}
+
+        .list-item{background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:0.85rem 1rem;margin-bottom:0.6rem;cursor:pointer;}
+        .list-item:hover{border-color:var(--gold);}
+        .list-item .meta{display:flex;justify-content:space-between;gap:1rem;font-size:0.8rem;color:var(--muted);}
+        .list-item .preview{font-size:0.87rem;margin-top:0.3rem;}
+        .chat-log{margin-top:0.85rem;display:none;flex-direction:column;gap:0.5rem;}
+        .chat-log.open{display:flex;}
+        .bubble{max-width:86%;padding:0.55rem 0.8rem;border-radius:12px;font-size:0.85rem;white-space:pre-wrap;}
+        .bubble.user{background:rgba(211,160,36,0.16);border:1px solid rgba(211,160,36,0.3);margin-left:auto;}
+        .bubble.assistant{background:var(--card);border:1px solid var(--line);}
+
+        .test-chat{background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:0.5rem;height:300px;overflow-y:auto;}
+        .test-input{display:flex;gap:0.5rem;margin-top:0.75rem;}
+        .test-input input{flex:1;}
+        section[hidden]{display:none;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="head-inner">
+            <img src="/assets/logo.png" alt="87 Serviços e Soluções">
+            <div class="head-title">
+                <h1>Centro de Comando Comercial</h1>
+                <p>Controle remoto do agente de vendas, scripts e leads</p>
+            </div>
+            <div class="head-right">
+                <span class="pill" id="agent-pill"><span class="dot"></span><span id="agent-pill-text">carregando</span></span>
+                <a class='head-link' href='/'>Site</a>
+                <a class='head-link' href='/ponto'>Ponto</a>
+                <a class='head-link' href='/acesso'>Acesso</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="agente">Agente de vendas</button>
+        <button class="tab" data-tab="scripts">Criador de scripts</button>
+        <button class="tab" data-tab="leads">Leads</button>
+        <button class="tab" data-tab="conversas">Conversas do site</button>
+    </nav>
+
+    <main>
+        <!-- ============ AGENTE ============ -->
+        <section id="tab-agente">
+            <div class="panel">
+                <h2>Controle remoto do agente</h2>
+                <p class="hint">As mudanças salvas aqui valem imediatamente para todos os visitantes do site — não é preciso publicar nada.</p>
+
+                <div class="switch-row">
+                    <div>
+                        <div class="title">Atendimento automático no site</div>
+                        <div class="desc">Desligue para que o site passe a exibir apenas a mensagem de pausa com o WhatsApp.</div>
+                    </div>
+                    <span class="switch">
+                        <input type="checkbox" id="active" aria-label="Ativar agente">
+                        <span class="track"></span><span class="knob"></span>
+                    </span>
+                </div>
+
+                <div class="grid-2" style="margin-top:1.25rem;">
+                    <div>
+                        <div class="field">
+                            <label class="first" for="agentName">Nome do agente</label>
+                            <input id="agentName" type="text" placeholder="Ana">
+                        </div>
+                        <label for="tone">Tom de voz</label>
+                        <select id="tone">
+                            <option value="consultivo">Consultivo</option>
+                            <option value="consultivo e direto">Consultivo e direto</option>
+                            <option value="cordial e acolhedor">Cordial e acolhedor</option>
+                            <option value="técnico e objetivo">Técnico e objetivo</option>
+                            <option value="formal e institucional">Formal e institucional</option>
+                        </select>
+
+                        <label for="model">Modelo de IA</label>
+                        <select id="model"></select>
+
+                        <label for="goal">Objetivo da conversa</label>
+                        <input id="goal" type="text" placeholder="agendar uma avaliação técnica gratuita com um consultor">
+                    </div>
+                    <div>
+                        <div class="field">
+                            <label class="first" for="greeting">Mensagem de abertura</label>
+                            <textarea id="greeting"></textarea>
+                        </div>
+                        <label for="offer">Condição comercial vigente (opcional)</label>
+                        <textarea id="offer" placeholder="Ex: avaliação técnica gratuita para condomínios de Curitiba e região metropolitana"></textarea>
+
+                        <label for="instructions">Instruções extras para o agente (opcional)</label>
+                        <textarea id="instructions" placeholder="Ex: priorizar condomínios acima de 100 unidades; sempre oferecer o contrato integrado; não atender pedidos de serviço avulso de um dia"></textarea>
+
+                        <label for="pausedMessage">Mensagem quando o agente está pausado</label>
+                        <textarea id="pausedMessage"></textarea>
+                    </div>
+                </div>
+
+                <div class="check">
+                    <input type="checkbox" id="captureLeads">
+                    <span>Registrar lead no CRM automaticamente quando o visitante informar um telefone no chat</span>
+                </div>
+
+                <div class="row-actions">
+                    <button class="btn" id="save-agent">Salvar configuração</button>
+                    <button class="btn ghost" id="reload-agent">Recarregar</button>
+                </div>
+                <div class="msg" id="agent-msg"></div>
+                <p class="hint" style="margin:0.5rem 0 0;" id="agent-updated"></p>
+            </div>
+
+            <div class="panel">
+                <h2>Testar o agente</h2>
+                <p class="hint">Conversa real com o agente configurado acima, usando a mesma API do site.</p>
+                <div class="test-chat" id="test-chat"><span class="empty">Envie uma mensagem para testar.</span></div>
+                <div class="test-input">
+                    <input id="test-msg" type="text" placeholder="Ex: preciso de portaria e limpeza para um condomínio">
+                    <button class="btn" id="test-send">Enviar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SCRIPTS ============ -->
+        <section id="tab-scripts" hidden>
+            <div class="grid-2">
+                <div class="panel">
+                    <h2>Criador de scripts</h2>
+                    <p class="hint">Gere a mensagem certa para fechar a venda ou marcar a reunião e envie pelo WhatsApp.</p>
+
+                    <div class="field">
+                        <label class="first" for="leadSelect">Lead do CRM</label>
+                        <select id="leadSelect"><option value="">Preencher manualmente</option></select>
+                    </div>
+
+                    <label for="scriptGoal">Objetivo do contato</label>
+                    <select id="scriptGoal"></select>
+
+                    <label for="phone">Telefone com DDD *</label>
+                    <input id="phone" type="tel" placeholder="(41) 99999-9999">
+
+                    <label for="contactName">Nome do contato</label>
+                    <input id="contactName" type="text" placeholder="Ex: João, síndico do Ed. Aurora">
+
+                    <label for="businessType">Empresa / tipo de empreendimento</label>
+                    <input id="businessType" type="text" placeholder="Ex: condomínio residencial com 120 unidades">
+
+                    <label for="serviceInterest">Serviço de interesse</label>
+                    <select id="serviceInterest">
+                        <option value="">Não informado</option>
+                        <option>Segurança Patrimonial</option>
+                        <option>Limpeza e Conservação</option>
+                        <option>Paisagismo e Jardinagem</option>
+                        <option>Facilities Management</option>
+                        <option>Terceirização de mão de obra</option>
+                        <option>Contrato integrado</option>
+                    </select>
+
+                    <label for="notes">Contexto e objeções (opcional)</label>
+                    <textarea id="notes" placeholder="Ex: já tem fornecedor, reclama de faltas sem reposição; assembleia decide na próxima semana"></textarea>
+
+                    <div class="row-actions">
+                        <button class="btn" id="generate">Gerar script</button>
+                    </div>
+                    <div class="msg" id="script-msg"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Script gerado</h2>
+                    <p class="hint" id="script-goal-label">Revise antes de enviar — o texto vai pronto para o WhatsApp.</p>
+                    <div class="script-box" id="script-box"><span class="empty">Nenhum script gerado ainda.</span></div>
+                    <div class="row-actions" id="script-actions" style="display:none;">
+                        <button class="btn" id="open-wa">Abrir no WhatsApp</button>
+                        <button class="btn ghost" id="copy-script">Copiar texto</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Scripts recentes</h2>
+                <p class="hint">Histórico salvo no CRM. Clique para reabrir um script.</p>
+                <div id="script-history"><span class="empty">Carregando…</span></div>
+            </div>
+        </section>
+
+        <!-- ============ LEADS ============ -->
+        <section id="tab-leads" hidden>
+            <div class="panel">
+                <h2>Leads</h2>
+                <p class="hint">Capturados pelo formulário do site e pelo agente de IA. Atualize o status conforme a negociação avança.</p>
+                <div class="table-wrap">
+                    <table id="leads-table">
+                        <thead>
+                            <tr><th>Data</th><th>Nome</th><th>Telefone</th><th>Empresa</th><th>Serviço</th><th>Mensagem</th><th>Origem</th><th>Status</th><th></th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="leads-empty" class="empty" style="display:none;padding:1rem 0;">Nenhum lead capturado ainda.</div>
+            </div>
+        </section>
+
+        <!-- ============ CONVERSAS ============ -->
+        <section id="tab-conversas" hidden>
+            <div class="panel">
+                <h2>Conversas do site</h2>
+                <p class="hint">O que os visitantes perguntaram e o que o agente respondeu. Clique em uma conversa para ver o histórico.</p>
+                <div id="conversations"><span class="empty">Carregando…</span></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/assets/sessao.js"></script>
+    <script>
+        const $ = (id) => document.getElementById(id);
+        const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const fmtDate = (value) => value ? new Date(value).toLocaleString('pt-BR') : '—';
+
+        function setMsg(el, text, ok) {
+            el.textContent = text;
+            el.className = 'msg ' + (text ? (ok ? 'ok' : 'err') : '');
+        }
+
+        /* ---------- Abas ---------- */
+        const sections = { agente: $('tab-agente'), scripts: $('tab-scripts'), leads: $('tab-leads'), conversas: $('tab-conversas') };
+        document.querySelectorAll('.tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === tab));
+                Object.entries(sections).forEach(([name, el]) => { el.hidden = name !== tab.dataset.tab; });
+                if (tab.dataset.tab === 'leads') loadLeads();
+                if (tab.dataset.tab === 'conversas') loadConversations();
+                if (tab.dataset.tab === 'scripts') loadScriptHistory();
+            });
+        });
+
+        function showTab(name) {
+            document.querySelector(`.tab[data-tab="${name}"]`).click();
+        }
+
+        /* ---------- Agente ---------- */
+        let agentSettings = null;
+
+        function paintPill(active) {
+            const pill = $('agent-pill');
+            pill.classList.toggle('on', !!active);
+            pill.classList.toggle('off', !active);
+            $('agent-pill-text').textContent = active ? 'Agente ativo' : 'Agente pausado';
+        }
+
+        async function loadAgent() {
+            try {
+                const res = await fetch('/api/agent-config');
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Erro ao carregar configuração');
+                agentSettings = data;
+
+                $('model').innerHTML = (data.models || []).map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+                $('agentName').value = data.agentName || '';
+                $('tone').value = data.tone || 'consultivo';
+                if ([...$('tone').options].every((o) => o.value !== data.tone)) {
+                    $('tone').insertAdjacentHTML('afterbegin', `<option value="${esc(data.tone)}" selected>${esc(data.tone)}</option>`);
+                }
+                $('model').value = data.model;
+                $('goal').value = data.goal || '';
+                $('greeting').value = data.greeting || '';
+                $('offer').value = data.offer || '';
+                $('instructions').value = data.instructions || '';
+                $('pausedMessage').value = data.pausedMessage || '';
+                $('active').checked = data.active === 1;
+                $('captureLeads').checked = data.captureLeads === 1;
+                paintPill(data.active === 1);
+                $('agent-updated').textContent = 'Última atualização: ' + fmtDate(data.updatedAt);
+            } catch (err) {
+                setMsg($('agent-msg'), err.message, false);
+            }
+        }
+
+        async function saveAgent(partial, quiet) {
+            const payload = partial || {
+                agentName: $('agentName').value.trim(),
+                tone: $('tone').value,
+                model: $('model').value,
+                goal: $('goal').value.trim(),
+                greeting: $('greeting').value.trim(),
+                offer: $('offer').value.trim(),
+                instructions: $('instructions').value.trim(),
+                pausedMessage: $('pausedMessage').value.trim(),
+                active: $('active').checked,
+                captureLeads: $('captureLeads').checked,
+            };
+            const res = await fetch('/api/agent-config', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Erro ao salvar');
+            agentSettings = data;
+            paintPill(data.active === 1);
+            $('agent-updated').textContent = 'Última atualização: ' + fmtDate(data.updatedAt);
+            if (!quiet) setMsg($('agent-msg'), 'Configuração aplicada no site.', true);
+            return data;
+        }
+
+        $('save-agent').addEventListener('click', async () => {
+            const btn = $('save-agent');
+            btn.disabled = true;
+            setMsg($('agent-msg'), '', true);
+            try { await saveAgent(); } catch (err) { setMsg($('agent-msg'), err.message, false); }
+            btn.disabled = false;
+        });
+
+        $('reload-agent').addEventListener('click', () => { setMsg($('agent-msg'), '', true); loadAgent(); });
+
+        // O interruptor vale como controle remoto: aplica na hora.
+        $('active').addEventListener('change', async () => {
+            try {
+                await saveAgent({ active: $('active').checked }, true);
+                setMsg($('agent-msg'), $('active').checked ? 'Agente ativado no site.' : 'Agente pausado no site.', true);
+            } catch (err) {
+                setMsg($('agent-msg'), err.message, false);
+                $('active').checked = !$('active').checked;
+            }
+        });
+
+        /* ---------- Teste do agente ---------- */
+        const testChat = $('test-chat');
+        const testSession = 'crm-teste-' + Math.random().toString(36).slice(2, 10);
+        let testHistory = [];
+
+        function addBubble(container, role, content) {
+            if (container.querySelector('.empty')) container.innerHTML = '';
+            const el = document.createElement('div');
+            el.className = 'bubble ' + (role === 'user' ? 'user' : 'assistant');
+            el.textContent = content;
+            container.appendChild(el);
+            container.scrollTop = container.scrollHeight;
+            return el;
+        }
+
+        async function sendTest() {
+            const message = $('test-msg').value.trim();
+            if (!message) return;
+            $('test-msg').value = '';
+            addBubble(testChat, 'user', message);
+            const typing = addBubble(testChat, 'assistant', '…');
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, history: testHistory, sessionId: testSession }),
+                });
+                const data = await res.json();
+                typing.textContent = data.response || data.error || 'Sem resposta.';
+                if (data.response) {
+                    testHistory.push({ role: 'user', content: message }, { role: 'assistant', content: data.response });
+                    testHistory = testHistory.slice(-10);
+                }
+            } catch (err) {
+                typing.textContent = 'Erro de conexão com o agente.';
+            }
+        }
+        $('test-send').addEventListener('click', sendTest);
+        $('test-msg').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendTest(); });
+
+        /* ---------- Scripts ---------- */
+        let leadsCache = [];
+        let currentWhatsapp = '';
+
+        async function loadScriptGoals() {
+            try {
+                const res = await fetch('/api/sales-script');
+                const data = await res.json();
+                $('scriptGoal').innerHTML = (data.goals || []).map((g) => `<option value="${esc(g.id)}">${esc(g.label)}</option>`).join('');
+                $('scriptGoal').value = 'agendar-reuniao';
+                renderScriptHistory(data.scripts || []);
+            } catch (err) {
+                $('script-history').innerHTML = '<span class="empty">Não foi possível carregar o histórico.</span>';
+            }
+        }
+
+        async function loadScriptHistory() {
+            try {
+                const res = await fetch('/api/sales-script');
+                const data = await res.json();
+                renderScriptHistory(data.scripts || []);
+            } catch (err) { /* histórico é secundário */ }
+        }
+
+        function renderScriptHistory(scripts) {
+            if (!scripts.length) {
+                $('script-history').innerHTML = '<span class="empty">Nenhum script gerado ainda.</span>';
+                return;
+            }
+            $('script-history').innerHTML = scripts.map((s) => `
+                <div class="list-item" data-script="${esc(s.id)}">
+                    <div class="meta">
+                        <span><strong>${esc(s.contactName || 'Sem nome')}</strong> · ${esc(s.phone || '')}</span>
+                        <span class="tag">${esc(s.goal)}</span>
+                    </div>
+                    <div class="preview">${esc(String(s.content).slice(0, 150))}${String(s.content).length > 150 ? '…' : ''}</div>
+                    <div class="meta" style="margin-top:0.35rem;"><span>${fmtDate(s.createdAt)}</span></div>
+                </div>
+            `).join('');
+            $('script-history').querySelectorAll('.list-item').forEach((item) => {
+                item.addEventListener('click', () => {
+                    const script = scripts.find((s) => String(s.id) === item.dataset.script);
+                    if (!script) return;
+                    showScript(script.content, script.phone, script.goal);
+                    $('phone').value = script.phone || '';
+                    $('contactName').value = script.contactName || '';
+                    $('businessType').value = script.businessType || '';
+                    $('notes').value = script.notes || '';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        function showScript(content, phone, goalLabel) {
+            $('script-box').textContent = content;
+            $('script-actions').style.display = 'flex';
+            $('script-goal-label').textContent = 'Objetivo: ' + goalLabel;
+            const digits = String(phone || '').replace(/\D/g, '');
+            const wa = digits.startsWith('55') && digits.length >= 12 ? digits : '55' + digits;
+            currentWhatsapp = `https://wa.me/${wa}?text=${encodeURIComponent(content)}`;
+        }
+
+        $('leadSelect').addEventListener('change', () => {
+            const lead = leadsCache.find((l) => String(l.id) === $('leadSelect').value);
+            if (!lead) return;
+            $('phone').value = lead.phone || '';
+            $('contactName').value = lead.name || '';
+            $('businessType').value = lead.company || '';
+            if (lead.service) {
+                const option = [...$('serviceInterest').options].find((o) => o.value.toLowerCase().includes(String(lead.service).toLowerCase()));
+                $('serviceInterest').value = option ? option.value : '';
+            }
+            $('notes').value = lead.message ? 'Mensagem do lead: ' + lead.message : '';
+        });
+
+        $('generate').addEventListener('click', async () => {
+            const btn = $('generate');
+            setMsg($('script-msg'), '', true);
+            if (!$('phone').value.trim()) {
+                setMsg($('script-msg'), 'Informe o telefone do lead.', false);
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Gerando…';
+            $('script-box').innerHTML = '<span class="empty">Escrevendo a abordagem…</span>';
+            $('script-actions').style.display = 'none';
+            try {
+                const res = await fetch('/api/sales-script', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        leadId: $('leadSelect').value || null,
+                        goal: $('scriptGoal').value,
+                        phone: $('phone').value.trim(),
+                        contactName: $('contactName').value.trim(),
+                        businessType: $('businessType').value.trim(),
+                        serviceInterest: $('serviceInterest').value,
+                        notes: $('notes').value.trim(),
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Erro ao gerar script');
+                showScript(data.script, $('phone').value.trim(), data.goalLabel);
+                currentWhatsapp = data.whatsappLink || currentWhatsapp;
+                loadScriptHistory();
+            } catch (err) {
+                $('script-box').innerHTML = '<span class="empty">Nenhum script gerado.</span>';
+                setMsg($('script-msg'), err.message, false);
+            }
+            btn.disabled = false;
+            btn.textContent = 'Gerar script';
+        });
+
+        $('open-wa').addEventListener('click', () => { if (currentWhatsapp) window.open(currentWhatsapp, '_blank'); });
+        $('copy-script').addEventListener('click', async () => {
+            await navigator.clipboard.writeText($('script-box').textContent);
+            $('copy-script').textContent = 'Copiado!';
+            setTimeout(() => ($('copy-script').textContent = 'Copiar texto'), 1500);
+        });
+
+        /* ---------- Leads ---------- */
+        async function loadLeads() {
+            try {
+                const res = await fetch('/api/leads');
+                const list = await res.json();
+                leadsCache = Array.isArray(list) ? list : [];
+
+                $('leadSelect').innerHTML = '<option value="">Preencher manualmente</option>' +
+                    leadsCache.map((l) => `<option value="${esc(l.id)}">${esc(l.name)} — ${esc(l.phone)}</option>`).join('');
+
+                const tbody = document.querySelector('#leads-table tbody');
+                $('leads-empty').style.display = leadsCache.length ? 'none' : 'block';
+                tbody.innerHTML = leadsCache.map((lead) => `
+                    <tr>
+                        <td>${fmtDate(lead.createdAt)}</td>
+                        <td>${esc(lead.name)}</td>
+                        <td><a target="_blank" rel="noopener" href="https://wa.me/55${esc(String(lead.phone).replace(/\D/g, ''))}">${esc(lead.phone)}</a></td>
+                        <td>${esc(lead.company || '—')}</td>
+                        <td>${esc(lead.service || '—')}</td>
+                        <td class="msg-cell">${esc(String(lead.message).slice(0, 180))}${String(lead.message).length > 180 ? '…' : ''}</td>
+                        <td><span class="tag">${esc(lead.source)}</span></td>
+                        <td>
+                            <select class="status status-${esc(lead.status)}" data-id="${esc(lead.id)}">
+                                <option value="novo"${lead.status === 'novo' ? ' selected' : ''}>Novo</option>
+                                <option value="contatado"${lead.status === 'contatado' ? ' selected' : ''}>Contatado</option>
+                                <option value="fechado"${lead.status === 'fechado' ? ' selected' : ''}>Fechado</option>
+                            </select>
+                        </td>
+                        <td><button class="btn ghost" style="padding:0.4rem 0.6rem;font-size:0.78rem;" data-script-for="${esc(lead.id)}">Script</button></td>
+                    </tr>
+                `).join('');
+
+                tbody.querySelectorAll('select.status').forEach((sel) => {
+                    sel.addEventListener('change', async () => {
+                        sel.className = 'status status-' + sel.value;
+                        await fetch('/api/leads', {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id: Number(sel.dataset.id), status: sel.value }),
+                        });
+                    });
+                });
+
+                tbody.querySelectorAll('[data-script-for]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        showTab('scripts');
+                        $('leadSelect').value = btn.dataset.scriptFor;
+                        $('leadSelect').dispatchEvent(new Event('change'));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                });
+            } catch (err) {
+                $('leads-empty').textContent = 'Erro ao carregar leads.';
+                $('leads-empty').style.display = 'block';
+            }
+        }
+
+        /* ---------- Conversas ---------- */
+        async function loadConversations() {
+            try {
+                const res = await fetch('/api/conversations');
+                const data = await res.json();
+                const sessions = data.sessions || [];
+                if (!sessions.length) {
+                    $('conversations').innerHTML = '<span class="empty">Nenhuma conversa registrada ainda.</span>';
+                    return;
+                }
+                $('conversations').innerHTML = sessions.map((s, index) => {
+                    const first = s.messages.find((m) => m.role === 'user');
+                    return `
+                        <div class="list-item" data-session="${index}">
+                            <div class="meta">
+                                <span>${esc(s.sessionId)}</span>
+                                <span>${fmtDate(s.lastMessageAt)} · ${s.messages.length} mensagens</span>
+                            </div>
+                            <div class="preview">${esc(first ? String(first.content).slice(0, 140) : '')}</div>
+                            <div class="chat-log">${s.messages.map((m) => `<div class="bubble ${m.role === 'user' ? 'user' : 'assistant'}">${esc(m.content)}</div>`).join('')}</div>
+                        </div>
+                    `;
+                }).join('');
+                $('conversations').querySelectorAll('.list-item').forEach((item) => {
+                    item.addEventListener('click', () => item.querySelector('.chat-log').classList.toggle('open'));
+                });
+            } catch (err) {
+                $('conversations').innerHTML = '<span class="empty">Erro ao carregar conversas.</span>';
+            }
+        }
+
+        loadAgent();
+        loadScriptGoals();
+        loadLeads();
+    </script>
+</body>
+</html>
